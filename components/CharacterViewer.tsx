@@ -86,16 +86,19 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
         {/* Note: Shoes are rendered AFTER legs, but since shoe paths extend UP (negative Y) from ankle, they cover the leg end */}
         <g transform={`translate(${bodyDef.ankleLeft.x}, ${bodyDef.ankleLeft.y})`}>
            {/* Shoe Tongue/Backing to hide ankle seam */}
-           <path d="M -12,-5 L 12,-5 L 12,5 L -12,5 Z" fill={colors.shoeDetail} /> 
-           <path d={shoeDef.sole} fill={colors.shoeDetail} stroke={strokeColor} strokeWidth={strokeWidth} />
-           <path d={shoeDef.main} fill={colors.shoes} stroke={strokeColor} strokeWidth={strokeWidth} />
-           {shoeDef.detail && <path d={shoeDef.detail} fill="none" stroke={colors.shoeDetail} strokeWidth={2} />}
+           <path d="M -12,-10 L 12,-10 L 12,5 L -12,5 Z" fill={colors.shoeDetail} /> 
+           {/* Main Shoe Body First */}
+           <path d={shoeDef.main} fill={colors.shoes} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinejoin="round" />
+           {/* Sole/Toe Cap Overlays Second */}
+           <path d={shoeDef.sole} fill={colors.shoeDetail} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinejoin="round" />
+           {/* Details/Laces Last */}
+           {shoeDef.detail && <path d={shoeDef.detail} fill="none" stroke={colors.shoeDetail} strokeWidth={2} strokeLinecap="round" />}
         </g>
         <g transform={`translate(${bodyDef.ankleRight.x}, ${bodyDef.ankleRight.y}) scale(-1, 1)`}>
-           <path d="M -12,-5 L 12,-5 L 12,5 L -12,5 Z" fill={colors.shoeDetail} />
-           <path d={shoeDef.sole} fill={colors.shoeDetail} stroke={strokeColor} strokeWidth={strokeWidth} />
-           <path d={shoeDef.main} fill={colors.shoes} stroke={strokeColor} strokeWidth={strokeWidth} />
-           {shoeDef.detail && <path d={shoeDef.detail} fill="none" stroke={colors.shoeDetail} strokeWidth={2} />}
+           <path d="M -12,-10 L 12,-10 L 12,5 L -12,5 Z" fill={colors.shoeDetail} />
+           <path d={shoeDef.main} fill={colors.shoes} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinejoin="round" />
+           <path d={shoeDef.sole} fill={colors.shoeDetail} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinejoin="round" />
+           {shoeDef.detail && <path d={shoeDef.detail} fill="none" stroke={colors.shoeDetail} strokeWidth={2} strokeLinecap="round" />}
         </g>
 
         {/* --- LAYER 3: Torso, Shirt, Jacket --- */}
