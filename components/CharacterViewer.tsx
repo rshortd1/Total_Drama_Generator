@@ -1,0 +1,254 @@
+
+import React, { forwardRef } from 'react';
+import { CharacterTraits } from '../types';
+import { 
+  BODIES, HEAD_SHAPES, EYE_PAIRS, MOUTHS, NOSES, HAIR_FRONT, HAIR_BACK, BROWS, FACIAL_HAIR, GLASSES, SHIRT_GRAPHICS, HATS, CLOTHING_OVERLAYS, ACCESSORIES, SHOES
+} from '../constants/shapes';
+
+interface Props {
+  traits: CharacterTraits;
+  id?: string;
+}
+
+const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) => {
+  const { 
+    bodyType, headShapeId, eyesId, mouthId, noseId, hairFrontId, hairBackId, eyebrowsId, 
+    facialHairId, glassesId, hatId, accessoryId, shirtGraphicId, shoeId, clothing, colors, scale 
+  } = traits;
+
+  const bodyDef = BODIES[bodyType];
+  const strokeWidth = 3.5; 
+  const strokeColor = '#1a1a1a'; 
+
+  // Dynamic Transforms
+  const headY = bodyDef.headOffset.y - 90; // Base head pos
+  
+  const eyeDef = EYE_PAIRS[eyesId] || EYE_PAIRS[0];
+  const mouthDef = MOUTHS[mouthId] || MOUTHS[0];
+  const clothingOverlay = CLOTHING_OVERLAYS[clothing.topStyleId] || CLOTHING_OVERLAYS[0];
+  const shoeDef = SHOES[shoeId || 0];
+
+  return (
+    <svg 
+      ref={ref}
+      id={id}
+      viewBox="-250 -50 500 600" 
+      className="w-full h-full drop-shadow-xl"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <g transform={`translate(0, 0) scale(1, ${scale.height})`}>
+
+        {/* --- LAYER 1: Back Hair --- */}
+        <g transform={`translate(0, ${headY}) scale(${scale.hair})`}>
+           <path d={HAIR_BACK[hairBackId]} fill={colors.hair} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinejoin="round" />
+        </g>
+
+        {/* --- LAYER 2: Legs & Bottoms --- */}
+        {/* Render full leg shapes first */}
+        <path 
+          d={bodyDef.legLeft} 
+          fill={clothing.bottomType === 'PANTS' ? colors.pants : colors.skin} 
+          stroke={strokeColor} 
+          strokeWidth={strokeWidth} 
+          strokeLinecap="round" 
+          strokeLinejoin="round" 
+        />
+        <path 
+          d={bodyDef.legRight} 
+          fill={clothing.bottomType === 'PANTS' ? colors.pants : colors.skin} 
+          stroke={strokeColor} 
+          strokeWidth={strokeWidth} 
+          strokeLinecap="round" 
+          strokeLinejoin="round" 
+        />
+
+        {/* Shorts Overlay */}
+        {clothing.bottomType === 'SHORTS' && (
+          <>
+             <path d={bodyDef.shortsLeft} fill={colors.pants} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinejoin="round" />
+             <path d={bodyDef.shortsRight} fill={colors.pants} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinejoin="round" />
+          </>
+        )}
+
+        {/* Shoes - Attached to Ankles */}
+        <g transform={`translate(${bodyDef.ankleLeft.x}, ${bodyDef.ankleLeft.y})`}>
+           <path d={shoeDef.sole} fill={colors.shoeDetail} stroke={strokeColor} strokeWidth={strokeWidth} />
+           <path d={shoeDef.main} fill={colors.shoes} stroke={strokeColor} strokeWidth={strokeWidth} />
+           <path d={shoeDef.detail} fill="none" stroke={colors.shoeDetail} strokeWidth={2} />
+        </g>
+        <g transform={`translate(${bodyDef.ankleRight.x}, ${bodyDef.ankleRight.y}) scale(-1, 1)`}>
+           <path d={shoeDef.sole} fill={colors.shoeDetail} stroke={strokeColor} strokeWidth={strokeWidth} />
+           <path d={shoeDef.main} fill={colors.shoes} stroke={strokeColor} strokeWidth={strokeWidth} />
+           <path d={shoeDef.detail} fill="none" stroke={colors.shoeDetail} strokeWidth={2} />
+        </g>
+
+        {/* --- LAYER 3: Torso & Shirt --- */}
+        <g>
+          <path d={bodyDef.torso} fill={colors.shirt} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinejoin="round" />
+          
+          {/* Clothing Overlay (Vests, Collars, Stripes) */}
+          <path 
+            d={clothingOverlay.path(bodyDef.width)} 
+            fill={clothingOverlay.hasOutline ? colors.detail : colors.detail} 
+            stroke={clothingOverlay.hasOutline ? strokeColor : 'none'} 
+            strokeWidth={clothingOverlay.hasOutline ? strokeWidth : 0}
+            opacity={clothingOverlay.hasOutline ? 1 : 0.8} 
+          />
+
+          {/* Skirt Overlay (Sits on top of torso bottom) */}
+          {clothing.bottomType === 'SKIRT' && (
+             <path d={bodyDef.skirt} fill={colors.pants} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinejoin="round" />
+          )}
+
+          {/* Shirt Graphic */}
+          {SHIRT_GRAPHICS[shirtGraphicId] && (
+             <path d={SHIRT_GRAPHICS[shirtGraphicId]} fill={colors.secondary} stroke="none" opacity="0.9" />
+          )}
+        </g>
+
+        {/* --- LAYER 4: Arms --- */}
+        {/* Left Arm */}
+        <path 
+          d={bodyDef.armLeft} 
+          fill={clothing.isShortSleeve ? colors.skin : colors.shirt} 
+          stroke={strokeColor} 
+          strokeWidth={strokeWidth} 
+          strokeLinecap="round" 
+          strokeLinejoin="round" 
+        />
+        {/* Right Arm */}
+        <path 
+          d={bodyDef.armRight} 
+          fill={clothing.isShortSleeve ? colors.skin : colors.shirt} 
+          stroke={strokeColor} 
+          strokeWidth={strokeWidth} 
+          strokeLinecap="round" 
+          strokeLinejoin="round" 
+        />
+        
+        {/* Sleeves (if short) */}
+        {clothing.isShortSleeve && (
+          <>
+             <path d={bodyDef.sleeveLeft} fill={colors.shirt} stroke={strokeColor} strokeWidth={strokeWidth} />
+             <path d={bodyDef.sleeveRight} fill={colors.shirt} stroke={strokeColor} strokeWidth={strokeWidth} />
+          </>
+        )}
+
+        <path d={bodyDef.handLeft} fill={colors.skin} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinecap="round" />
+        <path d={bodyDef.handRight} fill={colors.skin} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinecap="round" />
+
+
+        {/* --- LAYER 5: Head & Neck --- */}
+        <g transform={`translate(0, ${headY})`}>
+          {/* Neck */}
+          <path 
+            d={`M -${bodyDef.neckWidth/2},20 L -${bodyDef.neckWidth/2},90 L ${bodyDef.neckWidth/2},90 L ${bodyDef.neckWidth/2},20`} 
+            fill={colors.skin} 
+            stroke={strokeColor} 
+            strokeWidth={strokeWidth} 
+          />
+          {/* Neck Shadow for Depth */}
+           <path 
+            d={`M -${bodyDef.neckWidth/2},40 Q 0,60 ${bodyDef.neckWidth/2},40 L ${bodyDef.neckWidth/2},20 L -${bodyDef.neckWidth/2},20 Z`} 
+            fill={colors.skinShadow} 
+            opacity="0.5"
+          />
+
+          {/* Accessories (Chokers/Necklaces) */}
+          {accessoryId !== 0 && (
+            <g transform="translate(0, -5)">
+              <path d={ACCESSORIES[accessoryId || 0]} fill="none" stroke={colors.detail} strokeWidth={3} />
+              {/* Simple fill for filled accessories like pendants */}
+              <path d={ACCESSORIES[accessoryId || 0]} fill={colors.secondary} stroke="none" />
+            </g>
+          )}
+
+          {/* Ears */}
+          <path d="M -40,0 C -55,-10 -55,20 -40,25" fill={colors.skin} stroke={strokeColor} strokeWidth={strokeWidth} transform="translate(-2,0)" />
+          <path d="M 40,0 C 55,-10 55,20 40,25" fill={colors.skin} stroke={strokeColor} strokeWidth={strokeWidth} transform="translate(2,0)" />
+
+          {/* Head Shape */}
+          <path d={HEAD_SHAPES[headShapeId]} fill={colors.skin} stroke={strokeColor} strokeWidth={strokeWidth} />
+
+          {/* --- FACE GROUP --- */}
+          <g transform="translate(0, 15)">
+            
+            {/* Facial Hair (Under Mouth) */}
+            {facialHairId !== 0 && (
+              <path d={FACIAL_HAIR[facialHairId || 0]} fill={colors.hair} stroke={strokeColor} strokeWidth={2} />
+            )}
+
+            {/* EYES - Symmetrical Pair - Raised relative to group */}
+            <g transform={`translate(0, -5) scale(${scale.eyes})`}> 
+              {/* Sclera */}
+              {eyeDef.sclera && <path d={eyeDef.sclera} fill="#FFF" stroke={strokeColor} strokeWidth={2} />}
+              
+              {/* Pupils */}
+              {eyeDef.pupil && <path d={eyeDef.pupil} fill="#000" />}
+              {/* Eye Shine Glint for Life */}
+              {eyeDef.pupil && (
+                 <>
+                  <circle cx="-31" cy="4" r="1" fill="white" opacity="0.8" />
+                  <circle cx="29" cy="4" r="1" fill="white" opacity="0.8" />
+                 </>
+              )}
+              
+              {/* Lids / Details */}
+              {eyeDef.lid && <path d={eyeDef.lid} fill="none" stroke={strokeColor} strokeWidth={2} />}
+            </g>
+
+            {/* Eyebrows - Raised */}
+            <g transform="translate(0, -25)"> 
+               <path d={BROWS[eyebrowsId]} fill={BROWS[eyebrowsId].includes('Z') ? colors.hair : 'none'} stroke={colors.hair} strokeWidth={3.5} strokeLinecap="round" />
+            </g>
+
+            {/* Glasses */}
+            {glassesId !== 0 && (
+              <g transform="translate(0, -5) scale(1.1)">
+                <path d={GLASSES[glassesId || 0]} fill="rgba(200,240,255,0.4)" stroke="#000" strokeWidth={2} />
+              </g>
+            )}
+
+            {/* Nose - Centered */}
+            <g transform="translate(0, 15)">
+              <path d={NOSES[noseId]} fill={colors.skin} stroke={strokeColor} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+
+            {/* MOUTH - Moved up to be closer to nose/chin safe zone */}
+            <g transform={`translate(0, 35) scale(${scale.mouth})`}>
+               <path 
+                 d={mouthDef.main} 
+                 fill={mouthDef.style === 'line' ? 'none' : '#3e2723'} 
+                 stroke={strokeColor} 
+                 strokeWidth={2.5} 
+                 strokeLinecap="round" 
+                 strokeLinejoin="round" 
+               />
+               {mouthDef.teeth && (
+                 <path d={mouthDef.teeth} fill="#FFF" stroke={strokeColor} strokeWidth={1} />
+               )}
+               {mouthDef.tongue && (
+                 <path d={mouthDef.tongue} fill="#e57373" stroke={strokeColor} strokeWidth={1} />
+               )}
+            </g>
+          </g>
+
+          {/* Front Hair (Bangs) */}
+          <g transform={`scale(${scale.hair})`}>
+             <path d={HAIR_FRONT[hairFrontId]} fill={colors.hair} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinejoin="round" />
+          </g>
+
+          {/* Hats */}
+          {hatId !== 0 && (
+             <g transform="translate(0, -10)">
+               <path d={HATS[hatId || 0]} fill={colors.detail} stroke={strokeColor} strokeWidth={strokeWidth} />
+             </g>
+          )}
+        </g>
+
+      </g>
+    </svg>
+  );
+});
+
+export default CharacterViewer;
