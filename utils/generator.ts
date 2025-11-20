@@ -4,7 +4,7 @@ import {
   SKIN_TONES, HAIR_COLORS, CLOTHES_COLORS 
 } from '../constants/palettes';
 import { 
-  HEAD_SHAPES, EYE_PAIRS, MOUTHS, NOSES, HAIR_FRONT, HAIR_BACK, BROWS, FACIAL_HAIR, GLASSES, SHIRT_GRAPHICS, HATS, CLOTHING_OVERLAYS, ACCESSORIES, SHOES, JACKETS
+  HEAD_SHAPES, EYE_PAIRS, MOUTHS, NOSES, HAIR_FRONT, HAIR_BACK, BROWS, FACIAL_HAIR, GLASSES, SHIRT_GRAPHICS, HATS, CLOTHING_OVERLAYS, ACCESSORIES, SHOES, JACKETS, FACIAL_ACCESSORIES
 } from '../constants/shapes';
 
 const getRandomItem = <T>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
@@ -53,6 +53,7 @@ export const generateRandomCharacter = (): CharacterTraits => {
   const hasGlasses = Math.random() > 0.8; 
   const hasHat = Math.random() > 0.85;
   const hasAccessory = Math.random() > 0.7;
+  const hasFacialAccessory = Math.random() > 0.75;
 
   // Clothing Logic
   const isShortSleeve = Math.random() > 0.4; // 60% chance short sleeve
@@ -71,6 +72,7 @@ export const generateRandomCharacter = (): CharacterTraits => {
     hairBackId: getRandomId(HAIR_BACK),
     eyebrowsId: getRandomId(BROWS),
     facialHairId: hasFacialHair ? getRandomId(FACIAL_HAIR) : 0, 
+    facialAccessoryId: hasFacialAccessory ? getRandomId(FACIAL_ACCESSORIES) : 0,
     glassesId: hasGlasses ? getRandomId(GLASSES) : 0,
     hatId: hasHat ? getRandomId(HATS) : 0,
     accessoryId: hasAccessory ? getRandomId(ACCESSORIES) : 0,

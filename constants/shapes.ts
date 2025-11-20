@@ -315,6 +315,11 @@ export const GLASSES: string[] = [
   "M -40,-15 L -5,-5 L -15,10 L -40,0 Z M 40,-15 L 5,-5 L 15,10 L 40,0 Z M -5,-5 L 5,-5", // Cateye
   "M -38,-12 L -2,-12 L -2,12 L -38,12 Z M 2,-12 L 38,-12 L 38,12 L 2,12 Z M -2,0 L 2,0", // Big Nerd
   "M -35,-5 L -5,-5 L -5,5 L -35,5 Z M 5,-5 L 35,-5 L 35,5 L 5,5 Z M -5,0 L 5,0", // Slim Shades
+  "M -35,-10 L -5,-10 L -5,10 C -5,18 -35,18 -35,10 Z M 5,-10 L 35,-10 L 35,10 C 35,18 5,18 5,10 Z M -5,0 L 5,0", // Aviator
+  "M -20,-5 A 10,10 0 1,1 -20.1,-5 M -20,5 L -20,20", // Monocle
+  "M -40,-15 L -5,-15 L -5,5 L -40,5 Z M 40,-15 L 5,-15 L 5,5 L 40,5 Z M -5,-5 L 5,-5 M -30,-5 L -15,-5 M 15,-5 L 30,-5", // Shutter Shades
+  "M -38,-12 L -2,-12 L -2,12 L -38,12 Z M 2,-12 L 38,-12 L 38,12 L 2,12 Z M -2,0 L 2,0 M -35,-8 L -35,8 M -32,-8 L -32,8 M -29,-8 L -29,8", // Safety Goggles
+  "M -35,-8 L -15,-8 L -15,8 L -35,8 Z M 15,-8 L 35,-8 L 35,8 L 15,8 Z M -15,0 L 15,0", // 3D Glasses
 ];
 
 export const HATS: string[] = [
@@ -324,6 +329,12 @@ export const HATS: string[] = [
   "M -40,-30 L 40,-30 L 30,-60 L -30,-60 Z", // Beanie
   "M -50,-40 L 50,-40 L 50,-30 L -50,-30 Z M -30,-40 L -30,-35 M 30,-40 L 30,-35", // Headband
   "M -15,-40 L 15,-40 L 15,-30 L -15,-30 Z", // Small Crown
+  "M -50,-30 L 50,-30 L 50,-20 C 50,0 -50,0 -50,-20 Z M -30,-30 L -30,-70 L 30,-70 L 30,-30", // Cowboy Hat
+  "M -40,-30 C -60,-30 -60,-60 -30,-60 L 30,-60 C 60,-60 60,-30 40,-30 L 45,-25", // Beret
+  "M -40,-30 L 40,-30 L 45,-60 C 45,-90 -45,-90 -45,-60 Z", // Chef Hat
+  "M -45,-25 L 45,-25 L 50,-35 L -50,-35 Z M -40,-35 C -40,-60 40,-60 40,-35", // Helmet
+  "M -60,-20 L 60,-20 L 40,-40 L -40,-40 Z M -20,-40 L -20,-55 L 20,-55 L 20,-40", // Sombrero
+  "M -40,-35 L 40,-35 L 40,-30 L -40,-30 Z M -35,-35 L -35,-30 L 35,-30 L 35,-35", // Visor
 ];
 
 export const ACCESSORIES: string[] = [
@@ -334,6 +345,26 @@ export const ACCESSORIES: string[] = [
   "M -15,90 L 0,115 L 15,90", // V Chain
   "M -18,88 L 18,88 L 18,92 L -18,92 Z M 0,92 L 0,95 A 2,2 0 0,1 0,99 A 2,2 0 0,1 0,95", // Dog tags
   "M -15,90 C -15,120 15,120 15,90", // Pearls
+  "M -15,90 L 15,90 L 10,100 L -10,100 Z M -5,90 L -5,95 M 5,90 L 5,95", // Spiked Choker
+  "M -20,95 L -25,105 L -5,105 L -10,95 Z M 20,95 L 25,105 L 5,105 L 10,95 Z M -5,100 A 5,5 0 1,1 -4.9,100", // Bowtie
+  "M -25,88 L 25,88 L 25,110 L -25,110 Z", // Scarf wrapped
+  "M -20,90 C -10,130 10,130 20,90 L 22,90 C 12,135 -12,135 -22,90 Z", // Gold Chain
+];
+
+export const FACIAL_ACCESSORIES: { path: string, fill: string, stroke?: string, type: 'piercing' | 'paint' }[] = [
+  { path: "", fill: "none", type: 'paint' },
+  { path: "M -38,-15 A 3,3 0 1,1 -38,-12", fill: "none", stroke: "#C0C0C0", type: 'piercing' }, // Eyebrow Ring L
+  { path: "M 38,-15 A 3,3 0 1,1 38,-12", fill: "none", stroke: "#C0C0C0", type: 'piercing' }, // Eyebrow Ring R
+  { path: "M -5,15 A 2,2 0 1,1 -5,18", fill: "#C0C0C0", type: 'piercing' }, // Nose Stud
+  { path: "M 5,15 A 2.5,2.5 0 1,1 5,19", fill: "none", stroke: "#C0C0C0", type: 'piercing' }, // Nose Ring
+  { path: "M -15,55 A 2,2 0 1,1 -15,58", fill: "none", stroke: "#000", type: 'piercing' }, // Lip Ring
+  { path: "M -25,30 L -15,35", fill: "none", stroke: "#8B4513", type: 'paint' }, // Scar Cheek
+  { path: "M -40,-10 L -30,0", fill: "none", stroke: "#8B4513", type: 'paint' }, // Scar Eye
+  { path: "M -25,25 A 1,1 0 1,1 -25.1,25 M -15,28 A 1,1 0 1,1 -15.1,28 M 15,26 A 1,1 0 1,1 15.1,26 M 25,28 A 1,1 0 1,1 25.1,28", fill: "#AA6644", type: 'paint' }, // Freckles
+  { path: "M -20,40 A 2,2 0 1,1 -20.1,40", fill: "#443322", type: 'paint' }, // Mole
+  { path: "M -25,25 L -15,25 L -15,35 L -25,35 Z", fill: "#EAC086", stroke: "#D1A374", type: 'paint' }, // Band-aid
+  { path: "M -40,-5 L 40,-5 L 40,15 L -40,15 Z", fill: "#000", stroke: "none", type: 'paint' }, // Eye Mask
+  { path: "M -10,30 L 10,30 L 5,20 L -5,20 Z", fill: "#FF0000", stroke: "none", type: 'paint' }, // Clown Nose
 ];
 
 export const SHIRT_GRAPHICS: string[] = [

@@ -2,7 +2,7 @@
 import React, { forwardRef } from 'react';
 import { CharacterTraits } from '../types';
 import { 
-  BODIES, HEAD_SHAPES, EYE_PAIRS, MOUTHS, NOSES, HAIR_FRONT, HAIR_BACK, BROWS, FACIAL_HAIR, GLASSES, SHIRT_GRAPHICS, HATS, CLOTHING_OVERLAYS, ACCESSORIES, SHOES, JACKETS
+  BODIES, HEAD_SHAPES, EYE_PAIRS, MOUTHS, NOSES, HAIR_FRONT, HAIR_BACK, BROWS, FACIAL_HAIR, GLASSES, SHIRT_GRAPHICS, HATS, CLOTHING_OVERLAYS, ACCESSORIES, SHOES, JACKETS, FACIAL_ACCESSORIES
 } from '../constants/shapes';
 
 interface Props {
@@ -13,7 +13,7 @@ interface Props {
 const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) => {
   const { 
     bodyType, headShapeId, eyesId, mouthId, noseId, hairFrontId, hairBackId, eyebrowsId, 
-    facialHairId, glassesId, hatId, accessoryId, shirtGraphicId, shoeId, clothing, colors, scale 
+    facialHairId, facialAccessoryId, glassesId, hatId, accessoryId, shirtGraphicId, shoeId, clothing, colors, scale 
   } = traits;
 
   const bodyDef = BODIES[bodyType];
@@ -28,6 +28,7 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
   const clothingOverlay = CLOTHING_OVERLAYS[clothing.topStyleId] || CLOTHING_OVERLAYS[0];
   const jacketDef = JACKETS[clothing.jacketId] || JACKETS[0];
   const shoeDef = SHOES[shoeId || 0];
+  const facialAccessory = FACIAL_ACCESSORIES[facialAccessoryId || 0];
 
   // Determine arm color based on jacket
   const hasLongSleeveJacket = jacketDef.sleeveType === 'LONG';
@@ -206,12 +207,12 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
           <path d={HEAD_SHAPES[headShapeId]} fill={colors.skin} stroke={strokeColor} strokeWidth={strokeWidth} />
 
           {/* --- FACE GROUP --- */}
-          {/* Moved slightly higher (translate(0, 5)) to tighten face. */}
-          <g transform="translate(0, 5)">
+          {/* Slightly offset down (8) to center face on typical head shapes */}
+          <g transform="translate(0, 8)">
             
-            {/* Facial Hair (Under Mouth) */}
+            {/* Facial Hair (Under Mouth) - Moved relative to mouth position */}
             {facialHairId !== 0 && (
-              <g transform="translate(0, 15)">
+              <g transform="translate(0, -5)">
                 <path d={FACIAL_HAIR[facialHairId || 0]} fill={colors.hair} stroke={strokeColor} strokeWidth={2} />
               </g>
             )}
@@ -219,8 +220,21 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
             {/* Cheek Details (Subtle) */}
             <path d="M -35,25 Q -25,30 -35,35 M 35,25 Q 25,30 35,35" fill="none" stroke={colors.skinShadow} strokeWidth="2" opacity="0.6" />
 
-            {/* EYES - Symmetrical Pair */}
-            <g transform={`translate(0, -10) scale(${scale.eyes})`}> 
+            {/* FACIAL ACCESSORIES (Paint/Freckles/Scars - UNDER glasses/eyes usually, but some are piercings) */}
+            {facialAccessoryId !== 0 && facialAccessory && (
+              <g transform="translate(0, -5)">
+                <path 
+                  d={facialAccessory.path} 
+                  fill={facialAccessory.fill} 
+                  stroke={facialAccessory.stroke || 'none'} 
+                  strokeWidth={facialAccessory.stroke ? 2 : 0} 
+                  opacity={facialAccessory.type === 'paint' ? 0.7 : 1}
+                />
+              </g>
+            )}
+
+            {/* EYES - Moved up (-12) and scaled */}
+            <g transform={`translate(0, -12) scale(${scale.eyes})`}> 
               {/* Sclera */}
               {eyeDef.sclera && <path d={eyeDef.sclera} fill="#FFF" stroke={strokeColor} strokeWidth={2} />}
               
@@ -238,27 +252,25 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
               {eyeDef.lid && <path d={eyeDef.lid} fill="none" stroke={strokeColor} strokeWidth={2} />}
             </g>
 
-            {/* Eyebrows - Moved Up relative to eyes */}
-            <g transform="translate(0, -35)"> 
+            {/* Eyebrows - Moved further up (-32) relative to eyes */}
+            <g transform="translate(0, -32)"> 
                <path d={BROWS[eyebrowsId]} fill={BROWS[eyebrowsId].includes('Z') ? colors.hair : 'none'} stroke={colors.hair} strokeWidth={3.5} strokeLinecap="round" />
             </g>
 
-            {/* Glasses */}
+            {/* Glasses - Matched to Eye Position */}
             {glassesId !== 0 && (
-              <g transform="translate(0, -10) scale(1.1)">
+              <g transform={`translate(0, -12) scale(${scale.eyes * 1.1})`}>
                 <path d={GLASSES[glassesId || 0]} fill="rgba(200,240,255,0.4)" stroke="#000" strokeWidth={2} />
               </g>
             )}
 
-            {/* Nose - Centered between Eyes and Mouth */}
+            {/* Nose - Centered (5) - slightly lower than 0 */}
             <g transform="translate(0, 5)">
               <path d={NOSES[noseId]} fill={colors.skin} stroke={strokeColor} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
             </g>
 
-            {/* MOUTH - Moved UP significantly (translate(0, -20)). 
-                Standard mouth paths start around y=45. 
-                Translate(0, -20) moves them to y=25, directly under the nose. */}
-            <g transform={`translate(0, -20) scale(${scale.mouth})`}>
+            {/* MOUTH - Moved closer to nose (-16) to avoid large gap */}
+            <g transform={`translate(0, -16) scale(${scale.mouth})`}>
                <path 
                  d={mouthDef.main} 
                  fill={mouthDef.style === 'line' ? 'none' : '#3e2723'} 

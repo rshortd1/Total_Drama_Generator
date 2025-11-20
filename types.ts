@@ -38,6 +38,7 @@ export interface CharacterTraits {
   hairBackId: number;
   eyebrowsId: number;
   facialHairId?: number; 
+  facialAccessoryId?: number; // New: Piercings, freckles, etc.
   glassesId?: number; 
   hatId?: number;
   accessoryId?: number; // Necklaces, chokers
