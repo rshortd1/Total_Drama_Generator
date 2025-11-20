@@ -2,7 +2,7 @@
 import React, { forwardRef } from 'react';
 import { CharacterTraits } from '../types';
 import { 
-  BODIES, HEAD_SHAPES, EYE_PAIRS, MOUTHS, NOSES, HAIR_FRONT, HAIR_BACK, BROWS, FACIAL_HAIR, GLASSES, SHIRT_GRAPHICS, HATS, CLOTHING_OVERLAYS, ACCESSORIES, SHOES
+  BODIES, HEAD_SHAPES, EYE_PAIRS, MOUTHS, NOSES, HAIR_FRONT, HAIR_BACK, BROWS, FACIAL_HAIR, GLASSES, SHIRT_GRAPHICS, HATS, CLOTHING_OVERLAYS, ACCESSORIES, SHOES, JACKETS
 } from '../constants/shapes';
 
 interface Props {
@@ -26,7 +26,12 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
   const eyeDef = EYE_PAIRS[eyesId] || EYE_PAIRS[0];
   const mouthDef = MOUTHS[mouthId] || MOUTHS[0];
   const clothingOverlay = CLOTHING_OVERLAYS[clothing.topStyleId] || CLOTHING_OVERLAYS[0];
+  const jacketDef = JACKETS[clothing.jacketId] || JACKETS[0];
   const shoeDef = SHOES[shoeId || 0];
+
+  // Determine arm color based on jacket
+  const hasLongSleeveJacket = jacketDef.sleeveType === 'LONG';
+  const armFillColor = hasLongSleeveJacket ? colors.jacket : (clothing.isShortSleeve ? colors.skin : colors.shirt);
 
   return (
     <svg 
@@ -38,9 +43,16 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
     >
       <g transform={`translate(0, 0) scale(1, ${scale.height})`}>
 
-        {/* --- LAYER 1: Back Hair --- */}
-        <g transform={`translate(0, ${headY}) scale(${scale.hair})`}>
-           <path d={HAIR_BACK[hairBackId]} fill={colors.hair} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinejoin="round" />
+        {/* --- LAYER 1: Back Hair & Hoods --- */}
+        <g transform={`translate(0, ${headY})`}>
+           {/* Jacket Hood (Behind Head) */}
+           {jacketDef.hood && (
+             <path d={jacketDef.hood} fill={colors.jacket} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinejoin="round" />
+           )}
+           
+           <g transform={`scale(${scale.hair})`}>
+              <path d={HAIR_BACK[hairBackId]} fill={colors.hair} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinejoin="round" />
+           </g>
         </g>
 
         {/* --- LAYER 2: Legs & Bottoms --- */}
@@ -71,41 +83,56 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
         )}
 
         {/* Shoes - Attached to Ankles with overlap to hide seams */}
+        {/* Note: Shoes are rendered AFTER legs, but since shoe paths extend UP (negative Y) from ankle, they cover the leg end */}
         <g transform={`translate(${bodyDef.ankleLeft.x}, ${bodyDef.ankleLeft.y})`}>
            {/* Shoe Tongue/Backing to hide ankle seam */}
            <path d="M -12,-5 L 12,-5 L 12,5 L -12,5 Z" fill={colors.shoeDetail} /> 
            <path d={shoeDef.sole} fill={colors.shoeDetail} stroke={strokeColor} strokeWidth={strokeWidth} />
            <path d={shoeDef.main} fill={colors.shoes} stroke={strokeColor} strokeWidth={strokeWidth} />
-           <path d={shoeDef.detail} fill="none" stroke={colors.shoeDetail} strokeWidth={2} />
+           {shoeDef.detail && <path d={shoeDef.detail} fill="none" stroke={colors.shoeDetail} strokeWidth={2} />}
         </g>
         <g transform={`translate(${bodyDef.ankleRight.x}, ${bodyDef.ankleRight.y}) scale(-1, 1)`}>
            <path d="M -12,-5 L 12,-5 L 12,5 L -12,5 Z" fill={colors.shoeDetail} />
            <path d={shoeDef.sole} fill={colors.shoeDetail} stroke={strokeColor} strokeWidth={strokeWidth} />
            <path d={shoeDef.main} fill={colors.shoes} stroke={strokeColor} strokeWidth={strokeWidth} />
-           <path d={shoeDef.detail} fill="none" stroke={colors.shoeDetail} strokeWidth={2} />
+           {shoeDef.detail && <path d={shoeDef.detail} fill="none" stroke={colors.shoeDetail} strokeWidth={2} />}
         </g>
 
-        {/* --- LAYER 3: Torso & Shirt --- */}
+        {/* --- LAYER 3: Torso, Shirt, Jacket --- */}
         <g>
+          {/* Base Shirt Torso */}
           <path d={bodyDef.torso} fill={colors.shirt} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinejoin="round" />
           
-          {/* Clothing Overlay (Vests, Collars, Stripes) */}
-          <path 
-            d={clothingOverlay.path(bodyDef.width)} 
-            fill={clothingOverlay.hasOutline ? colors.detail : colors.detail} 
-            stroke={clothingOverlay.hasOutline ? strokeColor : 'none'} 
-            strokeWidth={clothingOverlay.hasOutline ? strokeWidth : 0}
-            opacity={clothingOverlay.hasOutline ? 1 : 0.8} 
-          />
+          {/* Shirt Overlay (Collars, Stripes, Vests underneath) */}
+          {clothingOverlay.id !== 0 && (
+             <path 
+              d={clothingOverlay.path(bodyDef.width)} 
+              fill={clothingOverlay.hasOutline ? colors.detail : colors.detail} 
+              stroke={clothingOverlay.hasOutline ? strokeColor : 'none'} 
+              strokeWidth={clothingOverlay.hasOutline ? strokeWidth : 0}
+              opacity={clothingOverlay.hasOutline ? 1 : 0.8} 
+            />
+          )}
 
           {/* Skirt Overlay (Sits on top of torso bottom) */}
           {clothing.bottomType === 'SKIRT' && (
              <path d={bodyDef.skirt} fill={colors.pants} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinejoin="round" />
           )}
 
-          {/* Shirt Graphic */}
+          {/* Shirt Graphic (Only visible if jacket doesn't cover it completely, which our open jackets don't) */}
           {SHIRT_GRAPHICS[shirtGraphicId] && (
              <path d={SHIRT_GRAPHICS[shirtGraphicId]} fill={colors.secondary} stroke="none" opacity="0.9" />
+          )}
+
+          {/* JACKET LAYER (On top of shirt/graphic) */}
+          {jacketDef.id !== 0 && (
+            <path 
+              d={jacketDef.path(bodyDef.width)} 
+              fill={colors.jacket} 
+              stroke={strokeColor} 
+              strokeWidth={strokeWidth} 
+              strokeLinejoin="round" 
+            />
           )}
         </g>
 
@@ -113,7 +140,7 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
         {/* Left Arm */}
         <path 
           d={bodyDef.armLeft} 
-          fill={clothing.isShortSleeve ? colors.skin : colors.shirt} 
+          fill={armFillColor} 
           stroke={strokeColor} 
           strokeWidth={strokeWidth} 
           strokeLinecap="round" 
@@ -122,15 +149,17 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
         {/* Right Arm */}
         <path 
           d={bodyDef.armRight} 
-          fill={clothing.isShortSleeve ? colors.skin : colors.shirt} 
+          fill={armFillColor} 
           stroke={strokeColor} 
           strokeWidth={strokeWidth} 
           strokeLinecap="round" 
           strokeLinejoin="round" 
         />
         
-        {/* Sleeves (if short) */}
-        {clothing.isShortSleeve && (
+        {/* Shirt Sleeves (Render only if shirt is short sleeve AND no long jacket is covering it) */}
+        {/* If there is a jacket with NO sleeves (vest), and shirt is short sleeve, we render sleeves. */}
+        {/* If jacket has LONG sleeves, we don't render shirt sleeves. */}
+        {(clothing.isShortSleeve && !hasLongSleeveJacket) && (
           <>
              <path d={bodyDef.sleeveLeft} fill={colors.shirt} stroke={strokeColor} strokeWidth={strokeWidth} />
              <path d={bodyDef.sleeveRight} fill={colors.shirt} stroke={strokeColor} strokeWidth={strokeWidth} />
@@ -174,8 +203,8 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
           <path d={HEAD_SHAPES[headShapeId]} fill={colors.skin} stroke={strokeColor} strokeWidth={strokeWidth} />
 
           {/* --- FACE GROUP --- */}
-          {/* Moved slightly higher to ensure mouth isn't on chin */}
-          <g transform="translate(0, 10)">
+          {/* Moved slightly higher (translate(0, 5)) to tighten face. */}
+          <g transform="translate(0, 5)">
             
             {/* Facial Hair (Under Mouth) */}
             {facialHairId !== 0 && (
@@ -187,7 +216,7 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
             {/* Cheek Details (Subtle) */}
             <path d="M -35,25 Q -25,30 -35,35 M 35,25 Q 25,30 35,35" fill="none" stroke={colors.skinShadow} strokeWidth="2" opacity="0.6" />
 
-            {/* EYES - Symmetrical Pair - Moved Up */}
+            {/* EYES - Symmetrical Pair */}
             <g transform={`translate(0, -10) scale(${scale.eyes})`}> 
               {/* Sclera */}
               {eyeDef.sclera && <path d={eyeDef.sclera} fill="#FFF" stroke={strokeColor} strokeWidth={2} />}
@@ -195,10 +224,10 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
               {/* Pupils */}
               {eyeDef.pupil && <path d={eyeDef.pupil} fill="#000" />}
               {/* Eye Shine Glint for Life */}
-              {eyeDef.pupil && (
+              {eyeDef.highlight && (
                  <>
-                  <circle cx="-31" cy="4" r="1.5" fill="white" opacity="0.9" />
-                  <circle cx="29" cy="4" r="1.5" fill="white" opacity="0.9" />
+                  <circle cx="-31" cy="-6" r="1.5" fill="white" opacity="0.9" />
+                  <circle cx="29" cy="-6" r="1.5" fill="white" opacity="0.9" />
                  </>
               )}
               
@@ -223,9 +252,10 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
               <path d={NOSES[noseId]} fill={colors.skin} stroke={strokeColor} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
             </g>
 
-            {/* MOUTH - Moved UP significantly. Standard mouth paths are around y=45. 
-                Translate(0, -15) puts them at y=30, right under nose. */}
-            <g transform={`translate(0, -15) scale(${scale.mouth})`}>
+            {/* MOUTH - Moved UP significantly (translate(0, -20)). 
+                Standard mouth paths start around y=45. 
+                Translate(0, -20) moves them to y=25, directly under the nose. */}
+            <g transform={`translate(0, -20) scale(${scale.mouth})`}>
                <path 
                  d={mouthDef.main} 
                  fill={mouthDef.style === 'line' ? 'none' : '#3e2723'} 

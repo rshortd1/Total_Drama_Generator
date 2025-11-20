@@ -14,6 +14,7 @@ export interface ColorPalette {
   hair: string;
   shirt: string;
   pants: string;
+  jacket: string; // New: Jacket color
   shoes: string;
   shoeDetail: string; // Soles, laces
   secondary: string; // For graphic designs on shirts etc
@@ -24,6 +25,7 @@ export interface ClothingState {
   isShortSleeve: boolean; // if true, render sleeve shape + skin arm. if false, render shirt arm.
   bottomType: 'PANTS' | 'SHORTS' | 'SKIRT';
   topStyleId: number; // Index for CLOTHING_OVERLAYS (vests, collars, etc)
+  jacketId: number; // New: Index for JACKETS
 }
 
 export interface CharacterTraits {

@@ -1,161 +1,187 @@
 
 import { BodyType, BodyDefinition } from '../types';
 
-// --- HEADS ---
+// --- HEADS (TDI Style: Angular, Distinct Chins) ---
 export const HEAD_SHAPES: string[] = [
-  "M -45,-20 C -45,-70 45,-70 45,-20 L 40,60 L 0,65 L -40,60 Z", // Blocky
-  "M -40,-10 C -40,-60 40,-60 40,-10 C 40,40 20,80 0,90 C -20,80 -40,40 -40,-10 Z", // Standard Oval
-  "M -35,-30 L 35,-30 L 35,70 C 35,90 0,100 -35,70 Z", // Long Rect
-  "M -50,-10 L 50,-10 L 35,70 L -35,70 Z", // Strong Jaw
-  "M -40,-30 C -60,-30 -60,30 -40,60 L 0,80 L 40,60 C 60,30 60,-30 40,-30 Z", // Wide Cheeks
-  "M -30,-30 L 30,-30 L 50,30 L 0,85 L -50,30 Z", // Diamond
-  "M -45,-10 C -50,-50 0,-60 0,-20 C 0,-60 50,-50 45,-10 L 25,75 L 0,85 L -25,75 Z", // Heart
-  "M -50,0 C -50,-50 50,-50 50,0 C 55,40 45,70 20,80 L -20,80 C -45,70 -55,40 -50,0 Z", // Large Round
-  "M -35,-30 L 35,-30 L 35,80 L -35,80 Z", // Cylinder
-  "M -30,-40 C -50,-40 -50,40 -30,80 L 30,80 C 50,40 50,-40 30,-40 Z", // Pear
-  "M -40,-20 L 40,-20 L 60,20 L 30,80 L -30,80 L -60,20 Z", // Hexagon
-  "M -35,-20 L 35,-20 L 15,85 L -15,85 Z", // Sharp Taper
-  "M -40,-10 L -40,40 L -20,80 L 20,80 L 40,40 L 40,-10 Z", // Coffin
-  "M -45,-20 C -45,-60 45,-60 45,-20 L 45,30 C 45,60 20,80 0,80 C -20,80 -45,60 -45,30 Z", // Soft Rect
-  "M -55,-10 L 55,-10 L 40,60 L 0,70 L -40,60 Z", // Wide Jaw
-  "M -40,-20 C -40,-50 40,-50 40,-20 C 40,20 50,50 30,90 C 0,100 -30,90 -40,-20 Z", // Peanut
-  "M -30,-20 L 30,-20 L 40,40 L 20,90 L -20,90 L -40,40 Z", // Angular
+  "M -45,-20 L -45,20 L -35,80 L 0,85 L 35,80 L 45,20 L 45,-20 C 45,-60 -45,-60 -45,-20 Z", // Standard Male
+  "M -40,-10 C -45,-50 45,-50 40,-10 L 35,60 L 0,90 L -35,60 Z", // Sharp Chin Female
+  "M -50,-20 L 50,-20 L 50,60 L 30,80 L -30,80 L -50,60 Z", // Blocky Jaw (Duncan-esque)
+  "M -45,-20 C -55,-60 55,-60 45,-20 C 45,40 60,60 0,85 C -60,60 -45,40 -45,-20 Z", // Wide Cheeks (Owen-esque)
+  "M -35,-30 L 35,-30 L 30,70 L 0,80 L -30,70 Z", // Slim Rectangle
+  "M -40,-20 L 40,-20 L 50,30 L 20,85 L -20,85 L -50,30 Z", // Diamond Sharp
+  "M -40,-10 C -40,-50 40,-50 40,-10 C 45,10 40,75 0,85 C -40,75 -45,10 -40,-10 Z", // Soft Round
+  "M -45,-15 L 45,-15 L 45,40 L 25,90 L -25,90 L -45,40 Z", // Long Jaw
+  "M -35,-25 L 35,-25 L 35,50 C 35,80 0,90 -35,50 Z", // U-Shape
+  "M -50,-10 L -40,60 L 0,75 L 40,60 L 50,-10 L 30,-40 L -30,-40 Z", // Hexagon
+  "M -30,-30 L 30,-30 L 40,30 L 15,95 L -15,95 L -40,30 Z", // Triangle Taper
+  "M -40,-20 C -40,-60 40,-60 40,-20 L 40,50 L 60,50 L 60,70 L 20,90 L -20,90 L -60,70 L -60,50 L -40,50 Z", // Jowls
 ];
 
-// --- EYES ---
-export const EYE_PAIRS: { sclera: string; pupil: string; lid?: string }[] = [
-  { // 0: Standard Vertical Ovals
-    sclera: "M -30,0 A 8,12 0 1,1 -30.1,0 M 30,0 A 8,12 0 1,1 29.9,0",
-    pupil: "M -30,0 A 2.5,2.5 0 1,1 -30.1,0 M 30,0 A 2.5,2.5 0 1,1 29.9,0"
+// --- EYES (TDI Style: Thicker outlines, uneven shapes) ---
+// Coordinates roughly -30 to 30 on X
+export const EYE_PAIRS: { sclera: string; pupil: string; lid?: string; highlight?: boolean }[] = [
+  { // 0: Standard TDI Oval
+    sclera: "M -32,-5 A 10,14 0 1,1 -32.1,-5 M 32,-5 A 10,14 0 1,1 31.9,-5",
+    pupil: "M -30,-5 A 2.5,2.5 0 1,1 -30.1,-5 M 30,-5 A 2.5,2.5 0 1,1 29.9,-5",
+    highlight: true
   },
-  { // 1: Circles (Lindsay style)
-    sclera: "M -35,5 A 10,10 0 1,1 -35.1,5 M 35,5 A 10,10 0 1,1 34.9,5",
-    pupil: "M -35,5 A 3.5,3.5 0 1,1 -35.1,5 M 35,5 A 3.5,3.5 0 1,1 34.9,5"
+  { // 1: The "Heather" / Sharp Almond
+    sclera: "M -42,-2 Q -32,-12 -22,-2 Q -32,8 -42,-2 M 42,-2 Q 32,-12 22,-2 Q 32,8 42,-2",
+    pupil: "M -32,-2 A 2,2 0 1,1 -32.1,-2 M 32,-2 A 2,2 0 1,1 31.9,-2",
+    lid: "M -44,-4 L -20,-4 M 20,-4 L 44,-4", // Eyeliner
+    highlight: true
   },
-  { // 2: Half-lidded Bored
-    sclera: "M -35,2 L -15,2 L -15,15 C -15,20 -35,20 -35,15 Z M 35,2 L 15,2 L 15,15 C 15,20 35,20 35,15 Z",
-    pupil: "M -25,8 A 2,2 0 1,1 -25.1,8 M 25,8 A 2,2 0 1,1 24.9,8",
-    lid: "M -35,2 L -15,2 M 35,2 L 15,2"
+  { // 2: The "Duncan" / Bored Rectangles
+    sclera: "M -40,-8 L -20,-8 L -20,5 L -40,5 Z M 40,-8 L 20,-8 L 20,5 L 40,5 Z",
+    pupil: "M -30,-2 A 1.5,1.5 0 1,1 -30.1,-2 M 30,-2 A 1.5,1.5 0 1,1 29.9,-2",
+    lid: "M -42,-8 L -18,-8 M 18,-8 L 42,-8",
+    highlight: true
   },
-  { // 3: Rectangular
-    sclera: "M -40,0 L -20,0 L -20,15 L -40,15 Z M 40,0 L 20,0 L 20,15 L 40,15 Z",
-    pupil: "M -30,8 A 2,2 0 1,1 -30.1,8 M 30,8 A 2,2 0 1,1 29.9,8"
+  { // 3: The "Izzy" / Crazy Asymmetric
+    sclera: "M -35,-5 A 12,12 0 1,1 -35.1,-5 M 35,-5 A 10,10 0 1,1 34.9,-5",
+    pupil: "M -35,-5 A 2,2 0 1,1 -35.1,-5 M 35,-5 A 2,2 0 1,1 34.9,-5",
+    highlight: true
   },
-  { // 4: Beady
-    sclera: "", 
-    pupil: "M -25,5 A 3,3 0 1,1 -25.1,5 M 25,5 A 3,3 0 1,1 24.9,5"
+  { // 4: The "Lindsay" / Big Circles
+    sclera: "M -35,0 A 13,13 0 1,1 -35.1,0 M 35,0 A 13,13 0 1,1 34.9,0",
+    pupil: "M -35,0 A 4,4 0 1,1 -35.1,0 M 35,0 A 4,4 0 1,1 34.9,0",
+    lid: "M -48,-10 L -45,-15 M -40,-12 L -38,-18 M -30,-12 L -28,-18 M 48,-10 L 45,-15 M 40,-12 L 38,-18 M 30,-12 L 28,-18", // Lashes
+    highlight: true
   },
-  { // 5: Angry Triangles
-    sclera: "M -40,-2 L -20,5 L -30,15 Z M 40,-2 L 20,5 L 30,15 Z",
-    pupil: "M -30,6 A 1.5,1.5 0 1,1 -30.1,6 M 30,6 A 1.5,1.5 0 1,1 29.9,6"
-  },
-  { // 6: Almond
-    sclera: "M -40,10 Q -30,-2 -20,10 Q -30,22 -40,10 M 40,10 Q 30,-2 20,10 Q 30,22 40,10",
-    pupil: "M -30,10 A 2.5,2.5 0 1,1 -30.1,10 M 30,10 A 2.5,2.5 0 1,1 29.9,10"
-  },
-  { // 7: Wide D-shape
-    sclera: "M -35,0 L -15,0 Q -15,15 -25,15 Q -35,15 -35,0 M 35,0 L 15,0 Q 15,15 25,15 Q 35,15 35,0",
-    pupil: "M -25,8 A 2,2 0 1,1 -25.1,8 M 25,8 A 2,2 0 1,1 24.9,8"
-  },
-  { // 8: Small & Wide Apart
-    sclera: "M -45,5 A 5,8 0 1,1 -45.1,5 M 45,5 A 5,8 0 1,1 44.9,5",
-    pupil: "M -45,5 A 2,2 0 1,1 -45.1,5 M 45,5 A 2,2 0 1,1 44.9,5"
-  },
-  { // 9: Symmetrical Wide Open
-    sclera: "M -35,5 A 8,8 0 1,1 -35.1,5 M 35,5 A 8,8 0 1,1 34.9,5",
-    pupil: "M -35,5 A 2.5,2.5 0 1,1 -35.1,5 M 35,5 A 2.5,2.5 0 1,1 34.9,5"
-  },
-  { // 10: Tired
-    sclera: "M -30,5 A 6,6 0 1,1 -30.1,5 M 30,5 A 6,6 0 1,1 30.1,5",
-    pupil: "M -30,5 A 2,2 0 1,1 -30.1,5 M 30,5 A 2,2 0 1,1 30.1,5",
-    lid: "M -38,12 Q -30,18 -22,12 M 22,12 Q 30,18 38,12"
-  },
-  { // 11: Pac-man eyes
-    sclera: "M -30,5 L -20,5 A 5,5 0 1,1 -30,5 M 30,5 L 20,5 A 5,5 0 1,1 30,5", 
-    pupil: "M -28,5 A 1.5,1.5 0 1,1 -28.1,5 M 28,5 A 1.5,1.5 0 1,1 28.1,5"
-  },
-  { // 12: Fierce Slant
-    sclera: "M -40,5 L -20,8 L -25,15 L -42,12 Z M 40,5 L 20,8 L 25,15 L 42,12 Z",
-    pupil: "M -30,9 A 1.5,1.5 0 1,1 -30.1,9 M 30,9 A 1.5,1.5 0 1,1 29.9,9"
-  },
-  { // 13: Wide Shocked
-    sclera: "M -35,5 A 12,12 0 1,1 -35.1,5 M 35,5 A 12,12 0 1,1 34.9,5",
-    pupil: "M -35,5 A 1.5,1.5 0 1,1 -35.1,5 M 35,5 A 1.5,1.5 0 1,1 34.9,5"
-  },
-  { // 14: Makeup/Lashes
-    sclera: "M -35,5 A 10,7 0 1,1 -35.1,5 M 35,5 A 10,7 0 1,1 34.9,5",
-    pupil: "M -35,5 A 3,3 0 1,1 -35.1,5 M 35,5 A 3,3 0 1,1 34.9,5",
-    lid: "M -45,0 L -48,-5 M -40,-2 L -42,-8 M -35,-2 L -35,-8 M 45,0 L 48,-5 M 40,-2 L 42,-8"
-  },
-  { // 15: Happy Closed
+  { // 5: Beady Dots
     sclera: "",
-    pupil: "",
-    lid: "M -40,10 Q -30,0 -20,10 M 20,10 Q 30,0 40,10"
+    pupil: "M -25,-5 A 3,3 0 1,1 -25.1,-5 M 25,-5 A 3,3 0 1,1 24.9,-5"
   },
-  { // 16: Dot Oval
-    sclera: "M -30,0 A 4,8 0 1,1 -30.1,0 M 30,0 A 4,8 0 1,1 29.9,0",
-    pupil: "M -30,0 A 4,8 0 1,1 -30.1,0 M 30,0 A 4,8 0 1,1 29.9,0" 
+  { // 6: Angry Slant
+    sclera: "M -40,-5 L -20,0 L -25,10 L -40,8 Z M 40,-5 L 20,0 L 25,10 L 40,8 Z",
+    pupil: "M -30,2 A 1.5,1.5 0 1,1 -30.1,2 M 30,2 A 1.5,1.5 0 1,1 29.9,2"
+  },
+  { // 7: Half Lids
+    sclera: "M -35,-5 A 10,10 0 0,0 -15,-5 L -15,5 A 10,10 0 0,1 -35,5 Z M 35,-5 A 10,10 0 0,1 15,-5 L 15,5 A 10,10 0 0,0 35,5 Z",
+    pupil: "M -25,0 A 2,2 0 1,1 -25.1,0 M 25,0 A 2,2 0 1,1 24.9,0",
+    lid: "M -38,-5 L -12,-5 M 12,-5 L 38,-5"
+  },
+  { // 8: Pac-Man
+    sclera: "M -35,-5 L -25,-5 A 6,6 0 1,1 -35,-5 M 35,-5 L 25,-5 A 6,6 0 1,1 35,-5",
+    pupil: "M -32,-5 A 2,2 0 1,1 -32.1,-5 M 28,-5 A 2,2 0 1,1 28.1,-5"
+  },
+  { // 9: Wide Apart Small
+    sclera: "M -45,-5 A 6,8 0 1,1 -45.1,-5 M 45,-5 A 6,8 0 1,1 44.9,-5",
+    pupil: "M -45,-5 A 2,2 0 1,1 -45.1,-5 M 45,-5 A 2,2 0 1,1 44.9,-5",
+    highlight: true
+  },
+  { // 10: "The Gwen" / Sharp Liner
+    sclera: "M -42,0 Q -32,-8 -22,0 Q -32,10 -42,0 M 42,0 Q 32,-8 22,0 Q 32,10 42,0",
+    pupil: "M -32,0 A 2.5,2.5 0 1,1 -32.1,0 M 32,0 A 2.5,2.5 0 1,1 31.9,0",
+    lid: "M -45,-2 L -18,-2 L -15,2 L -45,2 Z M 45,-2 L 18,-2 L 15,2 L 45,2 Z", // Thick liner shape
+    highlight: true
+  },
+  { // 11: Worried Round
+    sclera: "M -35,-5 A 10,10 0 1,1 -35.1,-5 M 35,-5 A 10,10 0 1,1 34.9,-5",
+    pupil: "M -35,-5 A 2,2 0 1,1 -35.1,-5 M 35,-5 A 2,2 0 1,1 34.9,-5",
+    lid: "M -40,-12 Q -35,-5 -30,-12 M 30,-12 Q 35,-5 40,-12"
+  },
+  { // 12: Square Glasses Eyes
+    sclera: "M -38,-8 L -22,-8 L -22,8 L -38,8 Z M 38,-8 L 22,-8 L 22,8 L 38,8 Z",
+    pupil: "M -30,0 A 2,2 0 1,1 -30.1,0 M 30,0 A 2,2 0 1,1 29.9,0"
   }
 ];
 
 // --- BROWS ---
 export const BROWS: string[] = [
-  "M -35,-20 L -15,-20 M 15,-20 L 35,-20", // Flat
-  "M -35,-22 L -15,-18 M 15,-18 L 35,-22", // Angry
-  "M -35,-15 L -15,-22 M 15,-22 L 35,-15", // Sad
-  "M -35,-20 Q -25,-30 -15,-20 M 15,-20 Q 25,-30 35,-20", // Arched
-  "M -40,-20 L -25,-20 L -20,-15 L -40,-15 Z M 20,-15 L 40,-15 L 40,-20 L 25,-20 Z", // Bushy
-  "M -35,-20 L -15,-20 M 15,-25 L 35,-20", // The Rock
-  "M -30,-25 Q -20,-15 -10,-25 M 10,-25 Q 20,-15 30,-25", // Small High
-  "M -40,-18 L -30,-22 L -20,-18 L -10,-22 M 10,-22 L 20,-18 L 30,-22 L 40,-18", // Jagged
-  "M -35,-20 Q -25,-25 -15,-20 L -15,-18 Q -25,-22 -35,-18 Z M 15,-20 Q 25,-25 35,-20 L 35,-18 Q 25,-22 15,-18 Z", // Shaped
-  "M -35,-15 C -35,-30 -15,-30 -15,-15 M 15,-15 C 15,-30 35,-30 35,-15", // Thin Arch
-  "M -20,-20 L -10,-20 M 10,-20 L 20,-20", // Tiny
-  "M -45,-20 L -10,-20 M 10,-20 L 45,-20", // Unibrow-ish length
-  "M -35,-25 L -15,-15 M 15,-15 L 35,-25", // Reverse Angry
+  "M -35,-15 L -15,-15 M 15,-15 L 35,-15", // Flat
+  "M -35,-18 L -15,-12 M 15,-12 L 35,-18", // Angry
+  "M -35,-12 L -15,-18 M 15,-18 L 35,-12", // Sad
+  "M -38,-15 Q -25,-25 -12,-15 M 12,-15 Q 25,-25 38,-15", // Arched
+  "M -40,-15 L -30,-18 L -20,-15 L -10,-18 M 10,-18 L 20,-15 L 30,-18 L 40,-15", // Jagged
+  "M -35,-15 L -15,-15 M 15,-20 L 35,-15", // Skeptical
+  "M -45,-15 L -10,-15 M 10,-15 L 45,-15", // Unibrow
+  "M -35,-15 Q -25,-20 -15,-15 L -15,-12 Q -25,-17 -35,-12 Z M 15,-15 Q 25,-20 35,-15 L 35,-12 Q 25,-17 15,-12 Z", // Thick Shaped
+  "M -30,-15 L -20,-20 L -10,-15 M 10,-15 L 20,-20 L 30,-15", // Checkmark
 ];
 
 // --- NOSES ---
+// Coordinates roughly 0 to 25 Y
 export const NOSES: string[] = [
-  "M -2,10 L 5,25 L -5,25 Z", // Sharp Triangle
-  "M 0,10 L 12,25 L 0,25", // Right Hook
-  "M 0,10 L -12,25 L 0,25", // Left Hook
-  "M 0,10 Q 8,18 0,26", // Bulbous
-  "M 0,15 L 0,25 M -3,25 L 3,25", // T-shape
-  "M -3,10 L -3,25 L 8,25", // L-shape
-  "M 0,12 L 5,12 L 5,22 L -2,22", // Blocky C
-  "M 0,10 L 0,25", // Line
-  "M -4,20 Q 0,28 4,20", // Upturned
-  "M 0,8 L -8,22 L 0,22 L 0,8 Z", // Wedge
-  "M 0,10 Q -5,15 0,20 Q 5,15 0,10", // Button
-  "M 0,5 L 4,20 L -4,25", // Crooked
-  "M -2,15 Q 0,25 2,15", // Small bump
-  "M 0,10 L 8,20 L 0,25 L -8,20 Z", // Diamond
-  "M 0,10 C 10,15 10,25 0,25 C -10,25 -10,15 0,10", // Round Piggy
+  "M -2,8 L 8,22 L -5,22 Z", // Sharp Triangle
+  "M 0,8 L 10,22 L 0,22", // Right Hook
+  "M 0,8 L -10,22 L 0,22", // Left Hook
+  "M 0,8 Q 8,15 0,22", // Bulbous
+  "M 0,12 L 0,22 M -3,22 L 3,22", // T-shape
+  "M -3,8 L -3,22 L 8,22", // L-shape
+  "M 0,10 L 5,10 L 5,20 L -2,20", // Blocky C
+  "M 0,8 L 0,22", // Line
+  "M -4,18 Q 0,26 4,18", // Upturned
+  "M 0,5 L -8,22 L 0,22 L 0,5 Z", // Wedge
+  "M 0,8 Q -5,15 0,20 Q 5,15 0,8", // Button
+  "M 0,5 L 4,18 L -4,22", // Crooked
+  "M 0,10 L 8,18 L 0,22 L -8,18 Z", // Diamond
+  "M 0,8 C 8,12 8,20 0,20 C -8,20 -8,12 0,8", // Round Piggy
 ];
 
-// --- MOUTHS ---
+// --- MOUTHS (TDI Style: Side mouths, expressive) ---
+// Positioning: Drawn around y=45 in source, but will be translated up.
 export const MOUTHS: { main: string; teeth?: string; tongue?: string; style?: 'line' }[] = [
   { main: "M -15,45 Q 0,55 15,45", style: 'line' }, // Smile
   { main: "M -20,45 Q 0,65 20,45 Z", teeth: "M -15,45 Q 0,55 15,45" }, // Grin
-  { main: "M -15,45 L 10,45 L 15,40", style: 'line' }, // Smirk
+  { main: "M 5,45 L 25,45 L 20,55 Z", teeth: "M 8,45 L 22,45" }, // Side Smirk Right
+  { main: "M -25,45 L -5,45 L 0,55 Z", teeth: "M -22,45 L -8,45" }, // Side Smirk Left
+  { main: "M -15,45 L 10,45 L 15,40", style: 'line' }, // Zigzag Smirk
   { main: "M -15,45 Q 0,40 15,45 L 12,60 Q 0,65 -12,60 Z", tongue: "M -8,58 Q 0,50 8,58 Q 0,63 -8,58", teeth: "M -10,45 L 10,45 L 8,50 L -8,50 Z" }, // Yell
   { main: "M -15,50 L -10,48 L -5,50 L 0,48 L 5,50 L 10,48 L 15,50", style: 'line' }, // Wobbly
   { main: "M -15,55 Q 0,45 15,55", style: 'line' }, // Frown
   { main: "M -20,45 Q 0,65 20,45 Z", teeth: "M -5,45 L -5,52 L -2,52 L -2,45 M 2,45 L 2,52 L 5,52 L 5,45" }, // Gap Tooth
   { main: "M -5,50 A 3,3 0 1,1 -4.9,50", style: 'line' }, // Pursed
   { main: "M -20,45 Q 0,65 20,45 Z", teeth: "M -20,48 L 20,48 M -15,45 L -15,55 M -5,45 L -5,58 M 5,45 L 5,58 M 15,45 L 15,55" }, // Braces
-  { main: "M -15,50 L 15,50", tongue: "M -8,50 Q 0,65 8,50", style: 'line' }, // Tongue Out
+  { main: "M -10,48 L 10,48", tongue: "M -6,48 Q 0,60 6,48", style: 'line' }, // Tongue Out
   { main: "M -20,45 Q 0,60 20,45 L 20,50 Q 0,65 -20,50 Z", teeth: "M -10,48 L 10,48 L 10,50 L -10,50 Z" }, // Lipstick
   { main: "M -20,45 L 20,45 L 20,55 L -20,55 Z", teeth: "M -20,50 L 20,50 M 0,45 L 0,55 M -10,45 L -10,55 M 10,45 L 10,55" }, // Gritted
-  { main: "M 5,45 Q 15,35 20,45 Q 15,55 5,45", teeth: "M 8,45 L 18,45" }, // Side
-  { main: "M -10,50 L 10,50", style: 'line' }, // Neutral Line
+  { main: "M -15,50 L 15,50", style: 'line' }, // Neutral Line
   { main: "M -15,45 Q 0,50 15,45 L 15,55 Q 0,60 -15,55 Z", teeth: "M -10,50 L 10,50 L 10,55 L -10,55 Z" }, // Buck teeth
   { main: "M -10,55 Q 0,45 10,55 Q 0,60 -10,55", tongue: "M -5,55 Q 0,50 5,55" }, // Open Frown
   { main: "M -15,45 L -5,40 L 5,45 L 15,40", style: 'line' }, // Skeptical Zigzag
   { main: "M -8,50 A 4,4 0 1,1 -8.1,50 M 8,50 A 4,4 0 1,1 7.9,50", style: 'line' }, // OO face
-  { main: "M -15,45 Q 0,60 15,45", tongue: "M 5,45 Q 10,55 15,45", style: 'line' }, // Licking lips
   { main: "M -20,50 Q 0,30 20,50", style: 'line' }, // Big Frown
+];
+
+// --- SHOES (TDI Style: Chunky, connecting to ankles) ---
+// Designed to start "up" the leg (negative Y) to cover ankle seam
+export const SHOES: { main: string, detail?: string, sole?: string }[] = [
+  // 0: Classic Converse High Top
+  {
+    main: "M -18,-25 L 18,-25 L 20,20 C 20,30 10,32 -20,32 C -25,32 -22,20 -22,10 Z",
+    detail: "M 18,-25 L 15,20 M -18,-25 L -15,15 M -5,-25 L -5,15 M 5,-25 L 5,15 M 18,20 A 8,8 0 0,1 8,20 L 8,-25", // White toe cap area
+    sole: "M -22,25 L 22,25 L 22,32 L -20,32 Z"
+  },
+  // 1: Combat Boots
+  {
+    main: "M -20,-30 L 20,-30 L 22,25 L -22,25 Z",
+    detail: "M -20,-15 L 20,-15 M -20,0 L 20,0 M -20,15 L 20,15 M 0,-30 L 0,25",
+    sole: "M -24,25 L 24,25 L 24,35 L -24,35 Z"
+  },
+  // 2: Ballet Flats with Strap
+  {
+    main: "M -18,10 L 18,10 L 18,28 L -18,28 Z M -18,-5 L -18,10 L 18,10 L 18,-5 L 10,-5 L 10,10 M -10,10 L -10,-5 Z", // Strap goes up
+    sole: "M -18,28 L 18,28 L 18,32 L -18,32 Z"
+  },
+  // 3: Chunky Sneakers
+  {
+    main: "M -22,-15 L 22,-15 L 25,20 L -25,20 Z",
+    detail: "M -22,0 L 22,0 L 15,20 L -15,20 Z",
+    sole: "M -26,20 L 26,20 L 28,32 L -28,32 Z"
+  },
+  // 4: Slip-ons
+  {
+    main: "M -18,-10 L 18,-10 L 20,25 L -20,25 Z",
+    detail: "M -18,0 Q 0,10 18,0",
+    sole: "M -20,25 L 20,25 L 20,30 L -20,30 Z"
+  },
+  // 5: Hiking Boots
+  {
+    main: "M -22,-25 L 22,-25 L 25,25 L -25,25 Z",
+    detail: "M -10,-25 L -10,25 M 10,-25 L 10,25 M -22,-5 L 22,-5",
+    sole: "M -28,25 L 28,25 L 28,35 L -28,35 M -28,30 L 28,30" // Grip lines
+  }
 ];
 
 // --- HAIR FRONT ---
@@ -283,57 +309,50 @@ export const SHIRT_GRAPHICS: string[] = [
   "M -10,150 C 10,150 10,180 -10,180 C -30,180 -30,150 -10,150", // Blob
 ];
 
-// --- CLOTHING OVERLAYS ---
+// --- CLOTHING OVERLAYS (Shirts, Accessories) ---
 export const CLOTHING_OVERLAYS: { id: number, name: string, path: (w: number) => string, hasOutline?: boolean }[] = [
   { id: 0, name: "None", path: () => "" },
   { id: 1, name: "Collar", path: (w) => `M -${w/4},100 L 0,130 L ${w/4},100 L 0,110 Z`, hasOutline: true },
   { id: 2, name: "V-Neck", path: (w) => `M -${w/2},100 L 0,140 L ${w/2},100 L ${w/2},105 L 0,150 L -${w/2},105 Z`, hasOutline: true },
-  { id: 3, name: "Vest Open", path: (w) => `M -${w/2},100 L -${w/2},280 L -${w/4},280 L -${w/4},100 Z M ${w/2},100 L ${w/2},280 L ${w/4},280 L ${w/4},100 Z`, hasOutline: true },
-  { id: 4, name: "Tank Straps", path: (w) => `M -${w/2},100 L -${w/3},100 L -${w/3},140 L -${w/2},140 Z M ${w/2},100 L ${w/3},100 L ${w/3},140 L ${w/2},140 Z` },
-  { id: 5, name: "Stripe Horizontal", path: (w) => `M -${w/2},150 L ${w/2},150 L ${w/2},180 L -${w/2},180 Z` },
-  { id: 6, name: "Stripe Vertical", path: (w) => `M -10,100 L 10,100 L 10,280 L -10,280 Z` },
-  { id: 7, name: "Pocket", path: (w) => `M -${w/3},150 L -${w/6},150 L -${w/6},170 L -${w/3},170 Z` },
-  { id: 8, name: "Tie", path: (w) => `M 0,100 L 5,110 L 8,180 L 0,190 L -8,180 L -5,110 Z`, hasOutline: true },
-  { id: 9, name: "Hoodie Pocket", path: (w) => `M -${w/4},220 L ${w/4},220 L ${w/3},280 L -${w/3},280 Z`, hasOutline: true },
-  { id: 10, name: "Scarf", path: (w) => `M -${w/3},100 C -${w/3},140 ${w/3},140 ${w/3},100 L ${w/3},120 C ${w/3},160 -${w/3},160 -${w/3},120 Z`, hasOutline: true },
-  { id: 11, name: "Suspenders", path: (w) => `M -${w/3},100 L -${w/3},280 L -${w/4},280 L -${w/4},100 Z M ${w/3},100 L ${w/3},280 L ${w/4},280 L ${w/4},100 Z`, hasOutline: true },
+  { id: 3, name: "Tank Straps", path: (w) => `M -${w/2},100 L -${w/3},100 L -${w/3},140 L -${w/2},140 Z M ${w/2},100 L ${w/3},100 L ${w/3},140 L ${w/2},140 Z` },
+  { id: 4, name: "Stripe Horizontal", path: (w) => `M -${w/2},150 L ${w/2},150 L ${w/2},180 L -${w/2},180 Z` },
+  { id: 5, name: "Stripe Vertical", path: (w) => `M -10,100 L 10,100 L 10,280 L -10,280 Z` },
+  { id: 6, name: "Pocket", path: (w) => `M -${w/3},150 L -${w/6},150 L -${w/6},170 L -${w/3},170 Z` },
+  { id: 7, name: "Tie", path: (w) => `M 0,100 L 5,110 L 8,180 L 0,190 L -8,180 L -5,110 Z`, hasOutline: true },
+  { id: 8, name: "Scarf", path: (w) => `M -${w/3},100 C -${w/3},140 ${w/3},140 ${w/3},100 L ${w/3},120 C ${w/3},160 -${w/3},160 -${w/3},120 Z`, hasOutline: true },
+  { id: 9, name: "Suspenders", path: (w) => `M -${w/3},100 L -${w/3},280 L -${w/4},280 L -${w/4},100 Z M ${w/3},100 L ${w/3},280 L ${w/4},280 L ${w/4},100 Z`, hasOutline: true },
 ];
 
-// --- SHOES ---
-export const SHOES: { main: string, detail?: string, sole?: string }[] = [
-  // 0: Classic Sneakers - Widened top for ankle fit
-  {
-    main: "M -22,0 L 22,0 L 22,10 C 22,25 10,30 -22,30 Z",
-    detail: "M 12,0 L 12,30 M -12,0 L -12,15 M 0,0 L 0,18", // Laces area
-    sole: "M -22,25 L 22,25 L 22,30 L -22,30 Z"
+// --- JACKETS / OUTERWEAR ---
+// Rendered on top of the base shirt
+export const JACKETS: { id: number, name: string, path: (w: number) => string, sleeveType: 'LONG' | 'NONE', hood?: string, hasCollar?: boolean }[] = [
+  { id: 0, name: "None", path: (w) => "", sleeveType: 'NONE' },
+  { 
+    id: 1, name: "Open Hoodie", sleeveType: 'LONG',
+    path: (w) => `M -${w/2},100 L -${w/2},280 L -${w/5},280 L -${w/5},100 L -${w/3},100 Z M ${w/2},100 L ${w/2},280 L ${w/5},280 L ${w/5},100 L ${w/3},100 Z M -${w/5},200 L -${w/2},220 M ${w/5},200 L ${w/2},220`,
+    hood: "M -40,100 C -60,60 60,60 40,100 Z" // Renders behind neck
   },
-  // 1: Boots
   {
-    main: "M -25,-15 L 25,-15 L 28,25 L -28,25 Z",
-    detail: "M -25,0 L 25,0 M -25,10 L 25,10",
-    sole: "M -28,25 L 28,25 L 28,35 L -28,35 Z"
+    id: 2, name: "Denim Vest", sleeveType: 'NONE',
+    path: (w) => `M -${w/2},100 L -${w/2},280 L -${w/5},280 L -${w/5},260 L -${w/4},100 Z M ${w/2},100 L ${w/2},280 L ${w/5},280 L ${w/5},260 L ${w/4},100 Z M -${w/4},100 L ${w/4},100 L ${w/4},130 L -${w/4},130 Z`,
+    hasCollar: true
   },
-  // 2: Flats
   {
-    main: "M -20,10 L 20,10 L 20,25 L -20,25 Z M 0,10 L 0,18", // Strap
-    sole: "M -20,25 L 20,25 L 20,28 L -20,28 Z"
+    id: 3, name: "Biker Jacket", sleeveType: 'LONG',
+    path: (w) => `M -${w/2},100 L -${w/2},260 L ${w/2},260 L ${w/2},100 L ${w/4},100 L 0,260 L -${w/4},100 Z`,
+    hasCollar: true
   },
-  // 3: High Tops
   {
-    main: "M -20,-10 L 20,-10 L 24,25 L -24,25 Z",
-    detail: "M 24,25 A 10,10 0 0,1 14,25 L 14,-10", // Toe cap look
-    sole: "M -24,25 L 24,25 L 24,30 L -24,30 Z"
+    id: 4, name: "Varsity Jacket", sleeveType: 'LONG',
+    path: (w) => `M -${w/2},100 L -${w/2},280 L -${w/6},280 L -${w/6},100 Z M ${w/2},100 L ${w/2},280 L ${w/6},280 L ${w/6},100 Z`
   },
-  // 4: Sandals
   {
-    main: "M -22,25 L 22,25 L 22,30 L -22,30 Z", // Sole only base
-    detail: "M -20,25 L -20,10 L 20,10 L 20,25 M -18,10 L 18,10", // Straps
-    sole: ""
+    id: 5, name: "Trench Coat", sleeveType: 'LONG',
+    path: (w) => `M -${w/2},100 L -${w/2},290 L 0,290 L -${w/6},100 Z M ${w/2},100 L ${w/2},290 L 0,290 L ${w/6},100 Z`
   }
 ];
 
-
-// --- BODIES (Refined for Anatomy & Connections) ---
+// --- BODIES (Anatomy: Ankles higher, legs taper) ---
 export const BODIES: Record<BodyType, BodyDefinition> = {
   [BodyType.MALE_BUFF]: {
     width: 140,
@@ -352,8 +371,9 @@ export const BODIES: Record<BodyType, BodyDefinition> = {
     // Legs: Chicken legs - thin and tapering
     legLeft: "M -45,280 L -50,340 L -40,420 L -20,420 L -15,340 L -15,280 Z",
     legRight: "M 45,280 L 50,340 L 40,420 L 20,420 L 15,340 L 15,280 Z",
-    ankleLeft: { x: -30, y: 420 },
-    ankleRight: { x: 30, y: 420 },
+    // Ankle: Moved UP (y=410 instead of 420) so shoe covers end of leg
+    ankleLeft: { x: -30, y: 410 },
+    ankleRight: { x: 30, y: 410 },
     sleeveLeft: "M -72,105 L -90,130 L -72,125 Z",
     sleeveRight: "M 72,105 L 90,130 L 72,125 Z",
     shortsLeft: "M -45,280 L -48,330 L -15,330 L -15,280 Z",
@@ -373,8 +393,8 @@ export const BODIES: Record<BodyType, BodyDefinition> = {
     handRight: "M 50,200 L 55,210 L 60,230 L 45,230 L 40,200 Z",
     legLeft: "M -30,280 L -28,350 L -25,420 L -18,420 L -15,280 Z",
     legRight: "M 30,280 L 28,350 L 25,420 L 18,420 L 15,280 Z",
-    ankleLeft: { x: -21, y: 420 },
-    ankleRight: { x: 21, y: 420 },
+    ankleLeft: { x: -21, y: 410 },
+    ankleRight: { x: 21, y: 410 },
     sleeveLeft: "M -35,105 L -40,130 L -32,120 Z",
     sleeveRight: "M 35,105 L 40,130 L 32,120 Z",
     shortsLeft: "M -30,280 L -30,340 L -15,340 L -15,280 Z",
@@ -394,8 +414,8 @@ export const BODIES: Record<BodyType, BodyDefinition> = {
     handRight: "M 110,220 C 130,240 90,250 90,230 Z",
     legLeft: "M -50,300 L -55,360 L -35,420 L -15,420 L -10,300 Z",
     legRight: "M 50,300 L 55,360 L 35,420 L 15,420 L 10,300 Z",
-    ankleLeft: { x: -25, y: 420 },
-    ankleRight: { x: 25, y: 420 },
+    ankleLeft: { x: -25, y: 410 },
+    ankleRight: { x: 25, y: 410 },
     sleeveLeft: "M -80,130 L -90,160 L -70,150 Z",
     sleeveRight: "M 80,130 L 90,160 L 70,150 Z",
     shortsLeft: "M -50,300 L -52,350 L -20,350 L -20,300 Z",
@@ -415,8 +435,8 @@ export const BODIES: Record<BodyType, BodyDefinition> = {
     handRight: "M 60,200 L 65,210 L 60,225 L 50,225 L 50,205 Z",
     legLeft: "M -35,280 L -45,350 L -35,420 L -15,420 L -10,350 L -15,280 Z",
     legRight: "M 35,280 L 45,350 L 35,420 L 15,420 L 10,350 L 15,280 Z",
-    ankleLeft: { x: -25, y: 420 },
-    ankleRight: { x: 25, y: 420 },
+    ankleLeft: { x: -25, y: 410 },
+    ankleRight: { x: 25, y: 410 },
     sleeveLeft: "M -40,110 L -45,130 L -32,120 Z",
     sleeveRight: "M 40,110 L 45,130 L 32,120 Z",
     shortsLeft: "M -35,280 L -40,320 L -15,320 L -15,280 Z",
@@ -436,8 +456,8 @@ export const BODIES: Record<BodyType, BodyDefinition> = {
     handRight: "M 70,200 L 75,215 L 70,230 L 60,230 L 60,205 Z",
     legLeft: "M -40,280 L -40,350 L -35,420 L -20,420 L -15,280 Z",
     legRight: "M 40,280 L 40,350 L 35,420 L 20,420 L 15,280 Z",
-    ankleLeft: { x: -27, y: 420 },
-    ankleRight: { x: 27, y: 420 },
+    ankleLeft: { x: -27, y: 410 },
+    ankleRight: { x: 27, y: 410 },
     sleeveLeft: "M -45,110 L -50,135 L -40,120 Z",
     sleeveRight: "M 45,110 L 50,135 L 40,120 Z",
     shortsLeft: "M -40,280 L -40,330 L -15,330 L -15,280 Z",

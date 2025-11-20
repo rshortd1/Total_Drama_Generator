@@ -4,7 +4,7 @@ import {
   SKIN_TONES, HAIR_COLORS, CLOTHES_COLORS 
 } from '../constants/palettes';
 import { 
-  HEAD_SHAPES, EYE_PAIRS, MOUTHS, NOSES, HAIR_FRONT, HAIR_BACK, BROWS, FACIAL_HAIR, GLASSES, SHIRT_GRAPHICS, HATS, CLOTHING_OVERLAYS, ACCESSORIES, SHOES
+  HEAD_SHAPES, EYE_PAIRS, MOUTHS, NOSES, HAIR_FRONT, HAIR_BACK, BROWS, FACIAL_HAIR, GLASSES, SHIRT_GRAPHICS, HATS, CLOTHING_OVERLAYS, ACCESSORIES, SHOES, JACKETS
 } from '../constants/shapes';
 
 const getRandomItem = <T>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
@@ -39,6 +39,15 @@ export const generateRandomCharacter = (): CharacterTraits => {
   const skinColor = getRandomItem(SKIN_TONES);
   // Ensure secondary color contrasts a bit or is neutral
   const secondaryColor = Math.random() > 0.5 ? '#FFFFFF' : '#111111';
+  
+  // Jacket logic: 40% chance of having a jacket
+  const hasJacket = Math.random() > 0.6;
+  // Pick a jacket color that is potentially different from the shirt
+  let jacketColor = getRandomItem(CLOTHES_COLORS);
+  // Simple check to avoid exact same color (not perfect but helps)
+  if (jacketColor === shirtColor) {
+     jacketColor = '#1a1a1a'; // Default to black leather/denim if collision
+  }
 
   const hasFacialHair = Math.random() > 0.7; 
   const hasGlasses = Math.random() > 0.8; 
@@ -71,6 +80,7 @@ export const generateRandomCharacter = (): CharacterTraits => {
       isShortSleeve,
       bottomType,
       topStyleId: getRandomId(CLOTHING_OVERLAYS),
+      jacketId: hasJacket ? getRandomId(JACKETS) : 0,
     },
     colors: {
       skin: skinColor,
@@ -78,6 +88,7 @@ export const generateRandomCharacter = (): CharacterTraits => {
       hair: getRandomItem(HAIR_COLORS),
       shirt: shirtColor,
       pants: getRandomItem(CLOTHES_COLORS),
+      jacket: jacketColor,
       shoes: Math.random() > 0.5 ? '#333' : getRandomItem(CLOTHES_COLORS),
       shoeDetail: Math.random() > 0.5 ? '#FFF' : '#000',
       secondary: secondaryColor,
