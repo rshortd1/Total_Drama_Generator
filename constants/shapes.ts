@@ -26,11 +26,11 @@ export const HEAD_SHAPES: string[] = [
 export const EYE_PAIRS: { sclera: string; pupil: string; lid?: string }[] = [
   { // 0: Standard Vertical Ovals
     sclera: "M -30,0 A 8,12 0 1,1 -30.1,0 M 30,0 A 8,12 0 1,1 29.9,0",
-    pupil: "M -30,0 A 2,2 0 1,1 -30.1,0 M 30,0 A 2,2 0 1,1 29.9,0"
+    pupil: "M -30,0 A 2.5,2.5 0 1,1 -30.1,0 M 30,0 A 2.5,2.5 0 1,1 29.9,0"
   },
   { // 1: Circles (Lindsay style)
     sclera: "M -35,5 A 10,10 0 1,1 -35.1,5 M 35,5 A 10,10 0 1,1 34.9,5",
-    pupil: "M -35,5 A 3,3 0 1,1 -35.1,5 M 35,5 A 3,3 0 1,1 34.9,5"
+    pupil: "M -35,5 A 3.5,3.5 0 1,1 -35.1,5 M 35,5 A 3.5,3.5 0 1,1 34.9,5"
   },
   { // 2: Half-lidded Bored
     sclera: "M -35,2 L -15,2 L -15,15 C -15,20 -35,20 -35,15 Z M 35,2 L 15,2 L 15,15 C 15,20 35,20 35,15 Z",
@@ -39,7 +39,7 @@ export const EYE_PAIRS: { sclera: string; pupil: string; lid?: string }[] = [
   },
   { // 3: Rectangular
     sclera: "M -40,0 L -20,0 L -20,15 L -40,15 Z M 40,0 L 20,0 L 20,15 L 40,15 Z",
-    pupil: "M -30,8 A 1.5,1.5 0 1,1 -30.1,8 M 30,8 A 1.5,1.5 0 1,1 29.9,8"
+    pupil: "M -30,8 A 2,2 0 1,1 -30.1,8 M 30,8 A 2,2 0 1,1 29.9,8"
   },
   { // 4: Beady
     sclera: "", 
@@ -47,7 +47,7 @@ export const EYE_PAIRS: { sclera: string; pupil: string; lid?: string }[] = [
   },
   { // 5: Angry Triangles
     sclera: "M -40,-2 L -20,5 L -30,15 Z M 40,-2 L 20,5 L 30,15 Z",
-    pupil: "M -30,8 A 1.5,1.5 0 1,1 -30.1,8 M 30,8 A 1.5,1.5 0 1,1 29.9,8"
+    pupil: "M -30,6 A 1.5,1.5 0 1,1 -30.1,6 M 30,6 A 1.5,1.5 0 1,1 29.9,6"
   },
   { // 6: Almond
     sclera: "M -40,10 Q -30,-2 -20,10 Q -30,22 -40,10 M 40,10 Q 30,-2 20,10 Q 30,22 40,10",
@@ -59,7 +59,7 @@ export const EYE_PAIRS: { sclera: string; pupil: string; lid?: string }[] = [
   },
   { // 8: Small & Wide Apart
     sclera: "M -45,5 A 5,8 0 1,1 -45.1,5 M 45,5 A 5,8 0 1,1 44.9,5",
-    pupil: "M -45,5 A 1.5,1.5 0 1,1 -45.1,5 M 45,5 A 1.5,1.5 0 1,1 44.9,5"
+    pupil: "M -45,5 A 2,2 0 1,1 -45.1,5 M 45,5 A 2,2 0 1,1 44.9,5"
   },
   { // 9: Symmetrical Wide Open
     sclera: "M -35,5 A 8,8 0 1,1 -35.1,5 M 35,5 A 8,8 0 1,1 34.9,5",
@@ -67,12 +67,12 @@ export const EYE_PAIRS: { sclera: string; pupil: string; lid?: string }[] = [
   },
   { // 10: Tired
     sclera: "M -30,5 A 6,6 0 1,1 -30.1,5 M 30,5 A 6,6 0 1,1 30.1,5",
-    pupil: "M -30,5 A 1.5,1.5 0 1,1 -30.1,5 M 30,5 A 1.5,1.5 0 1,1 30.1,5",
+    pupil: "M -30,5 A 2,2 0 1,1 -30.1,5 M 30,5 A 2,2 0 1,1 30.1,5",
     lid: "M -38,12 Q -30,18 -22,12 M 22,12 Q 30,18 38,12"
   },
   { // 11: Pac-man eyes
     sclera: "M -30,5 L -20,5 A 5,5 0 1,1 -30,5 M 30,5 L 20,5 A 5,5 0 1,1 30,5", 
-    pupil: "M -28,5 A 1,1 0 1,1 -28.1,5 M 28,5 A 1,1 0 1,1 28.1,5"
+    pupil: "M -28,5 A 1.5,1.5 0 1,1 -28.1,5 M 28,5 A 1.5,1.5 0 1,1 28.1,5"
   },
   { // 12: Fierce Slant
     sclera: "M -40,5 L -20,8 L -25,15 L -42,12 Z M 40,5 L 20,8 L 25,15 L 42,12 Z",
@@ -80,7 +80,7 @@ export const EYE_PAIRS: { sclera: string; pupil: string; lid?: string }[] = [
   },
   { // 13: Wide Shocked
     sclera: "M -35,5 A 12,12 0 1,1 -35.1,5 M 35,5 A 12,12 0 1,1 34.9,5",
-    pupil: "M -35,5 A 1,1 0 1,1 -35.1,5 M 35,5 A 1,1 0 1,1 34.9,5"
+    pupil: "M -35,5 A 1.5,1.5 0 1,1 -35.1,5 M 35,5 A 1.5,1.5 0 1,1 34.9,5"
   },
   { // 14: Makeup/Lashes
     sclera: "M -35,5 A 10,7 0 1,1 -35.1,5 M 35,5 A 10,7 0 1,1 34.9,5",
@@ -137,24 +137,24 @@ export const NOSES: string[] = [
 // --- MOUTHS ---
 export const MOUTHS: { main: string; teeth?: string; tongue?: string; style?: 'line' }[] = [
   { main: "M -15,45 Q 0,55 15,45", style: 'line' }, // Smile
-  { main: "M -20,45 Q 0,65 20,45 Z", teeth: "M -20,45 Q 0,65 20,45 Q 0,55 -20,45 Z" }, // Grin
+  { main: "M -20,45 Q 0,65 20,45 Z", teeth: "M -15,45 Q 0,55 15,45" }, // Grin
   { main: "M -15,45 L 10,45 L 15,40", style: 'line' }, // Smirk
-  { main: "M -15,45 Q 0,40 15,45 L 12,60 Q 0,65 -12,60 Z", tongue: "M -8,58 Q 0,50 8,58 Q 0,63 -8,58" }, // Yell
+  { main: "M -15,45 Q 0,40 15,45 L 12,60 Q 0,65 -12,60 Z", tongue: "M -8,58 Q 0,50 8,58 Q 0,63 -8,58", teeth: "M -10,45 L 10,45 L 8,50 L -8,50 Z" }, // Yell
   { main: "M -15,50 L -10,48 L -5,50 L 0,48 L 5,50 L 10,48 L 15,50", style: 'line' }, // Wobbly
   { main: "M -15,55 Q 0,45 15,55", style: 'line' }, // Frown
   { main: "M -20,45 Q 0,65 20,45 Z", teeth: "M -5,45 L -5,52 L -2,52 L -2,45 M 2,45 L 2,52 L 5,52 L 5,45" }, // Gap Tooth
   { main: "M -5,50 A 3,3 0 1,1 -4.9,50", style: 'line' }, // Pursed
   { main: "M -20,45 Q 0,65 20,45 Z", teeth: "M -20,48 L 20,48 M -15,45 L -15,55 M -5,45 L -5,58 M 5,45 L 5,58 M 15,45 L 15,55" }, // Braces
-  { main: "M -15,50 L 15,50", tongue: "M -8,50 Q 0,65 8,50" }, // Tongue Out
+  { main: "M -15,50 L 15,50", tongue: "M -8,50 Q 0,65 8,50", style: 'line' }, // Tongue Out
   { main: "M -20,45 Q 0,60 20,45 L 20,50 Q 0,65 -20,50 Z", teeth: "M -10,48 L 10,48 L 10,50 L -10,50 Z" }, // Lipstick
   { main: "M -20,45 L 20,45 L 20,55 L -20,55 Z", teeth: "M -20,50 L 20,50 M 0,45 L 0,55 M -10,45 L -10,55 M 10,45 L 10,55" }, // Gritted
   { main: "M 5,45 Q 15,35 20,45 Q 15,55 5,45", teeth: "M 8,45 L 18,45" }, // Side
   { main: "M -10,50 L 10,50", style: 'line' }, // Neutral Line
-  { main: "M -15,45 Q 0,50 15,45 L 15,55 Q 0,60 -15,55 Z", teeth: "M -15,50 L 15,50" }, // Buck teeth
-  { main: "M -10,55 Q 0,45 10,55 Q 0,60 -10,55" }, // Open Frown
+  { main: "M -15,45 Q 0,50 15,45 L 15,55 Q 0,60 -15,55 Z", teeth: "M -10,50 L 10,50 L 10,55 L -10,55 Z" }, // Buck teeth
+  { main: "M -10,55 Q 0,45 10,55 Q 0,60 -10,55", tongue: "M -5,55 Q 0,50 5,55" }, // Open Frown
   { main: "M -15,45 L -5,40 L 5,45 L 15,40", style: 'line' }, // Skeptical Zigzag
   { main: "M -8,50 A 4,4 0 1,1 -8.1,50 M 8,50 A 4,4 0 1,1 7.9,50", style: 'line' }, // OO face
-  { main: "M -15,45 Q 0,60 15,45", tongue: "M 5,45 Q 10,55 15,45" }, // Licking lips
+  { main: "M -15,45 Q 0,60 15,45", tongue: "M 5,45 Q 10,55 15,45", style: 'line' }, // Licking lips
   { main: "M -20,50 Q 0,30 20,50", style: 'line' }, // Big Frown
 ];
 
@@ -301,33 +301,33 @@ export const CLOTHING_OVERLAYS: { id: number, name: string, path: (w: number) =>
 
 // --- SHOES ---
 export const SHOES: { main: string, detail?: string, sole?: string }[] = [
-  // 0: Classic Sneakers
+  // 0: Classic Sneakers - Widened top for ankle fit
   {
-    main: "M -20,0 L 20,0 L 20,10 C 20,25 10,30 -20,30 Z",
-    detail: "M 10,0 L 10,30 M -10,0 L -10,15 M 0,0 L 0,18", // Laces area
-    sole: "M -20,25 L 20,25 L 20,30 L -20,30 Z"
+    main: "M -22,0 L 22,0 L 22,10 C 22,25 10,30 -22,30 Z",
+    detail: "M 12,0 L 12,30 M -12,0 L -12,15 M 0,0 L 0,18", // Laces area
+    sole: "M -22,25 L 22,25 L 22,30 L -22,30 Z"
   },
   // 1: Boots
   {
-    main: "M -22,-15 L 22,-15 L 25,25 L -25,25 Z",
-    detail: "M -22,0 L 22,0 M -22,10 L 22,10",
-    sole: "M -25,25 L 25,25 L 25,35 L -25,35 Z"
+    main: "M -25,-15 L 25,-15 L 28,25 L -28,25 Z",
+    detail: "M -25,0 L 25,0 M -25,10 L 25,10",
+    sole: "M -28,25 L 28,25 L 28,35 L -28,35 Z"
   },
   // 2: Flats
   {
-    main: "M -18,10 L 18,10 L 18,25 L -18,25 Z M 0,10 L 0,18", // Strap
-    sole: "M -18,25 L 18,25 L 18,28 L -18,28 Z"
+    main: "M -20,10 L 20,10 L 20,25 L -20,25 Z M 0,10 L 0,18", // Strap
+    sole: "M -20,25 L 20,25 L 20,28 L -20,28 Z"
   },
   // 3: High Tops
   {
-    main: "M -18,-10 L 18,-10 L 22,25 L -22,25 Z",
-    detail: "M 22,25 A 10,10 0 0,1 12,25 L 12,-10", // Toe cap look
-    sole: "M -22,25 L 22,25 L 22,30 L -22,30 Z"
+    main: "M -20,-10 L 20,-10 L 24,25 L -24,25 Z",
+    detail: "M 24,25 A 10,10 0 0,1 14,25 L 14,-10", // Toe cap look
+    sole: "M -24,25 L 24,25 L 24,30 L -24,30 Z"
   },
   // 4: Sandals
   {
-    main: "M -20,25 L 20,25 L 20,30 L -20,30 Z", // Sole only base
-    detail: "M -18,25 L -18,10 L 18,10 L 18,25 M -15,10 L 15,10", // Straps
+    main: "M -22,25 L 22,25 L 22,30 L -22,30 Z", // Sole only base
+    detail: "M -20,25 L -20,10 L 20,10 L 20,25 M -18,10 L 18,10", // Straps
     sole: ""
   }
 ];

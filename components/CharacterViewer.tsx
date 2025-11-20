@@ -21,7 +21,7 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
   const strokeColor = '#1a1a1a'; 
 
   // Dynamic Transforms
-  const headY = bodyDef.headOffset.y - 90; // Base head pos
+  const headY = bodyDef.headOffset.y - 95; // Raised head slightly
   
   const eyeDef = EYE_PAIRS[eyesId] || EYE_PAIRS[0];
   const mouthDef = MOUTHS[mouthId] || MOUTHS[0];
@@ -70,13 +70,16 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
           </>
         )}
 
-        {/* Shoes - Attached to Ankles */}
+        {/* Shoes - Attached to Ankles with overlap to hide seams */}
         <g transform={`translate(${bodyDef.ankleLeft.x}, ${bodyDef.ankleLeft.y})`}>
+           {/* Shoe Tongue/Backing to hide ankle seam */}
+           <path d="M -12,-5 L 12,-5 L 12,5 L -12,5 Z" fill={colors.shoeDetail} /> 
            <path d={shoeDef.sole} fill={colors.shoeDetail} stroke={strokeColor} strokeWidth={strokeWidth} />
            <path d={shoeDef.main} fill={colors.shoes} stroke={strokeColor} strokeWidth={strokeWidth} />
            <path d={shoeDef.detail} fill="none" stroke={colors.shoeDetail} strokeWidth={2} />
         </g>
         <g transform={`translate(${bodyDef.ankleRight.x}, ${bodyDef.ankleRight.y}) scale(-1, 1)`}>
+           <path d="M -12,-5 L 12,-5 L 12,5 L -12,5 Z" fill={colors.shoeDetail} />
            <path d={shoeDef.sole} fill={colors.shoeDetail} stroke={strokeColor} strokeWidth={strokeWidth} />
            <path d={shoeDef.main} fill={colors.shoes} stroke={strokeColor} strokeWidth={strokeWidth} />
            <path d={shoeDef.detail} fill="none" stroke={colors.shoeDetail} strokeWidth={2} />
@@ -171,15 +174,21 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
           <path d={HEAD_SHAPES[headShapeId]} fill={colors.skin} stroke={strokeColor} strokeWidth={strokeWidth} />
 
           {/* --- FACE GROUP --- */}
-          <g transform="translate(0, 15)">
+          {/* Moved slightly higher to ensure mouth isn't on chin */}
+          <g transform="translate(0, 10)">
             
             {/* Facial Hair (Under Mouth) */}
             {facialHairId !== 0 && (
-              <path d={FACIAL_HAIR[facialHairId || 0]} fill={colors.hair} stroke={strokeColor} strokeWidth={2} />
+              <g transform="translate(0, 15)">
+                <path d={FACIAL_HAIR[facialHairId || 0]} fill={colors.hair} stroke={strokeColor} strokeWidth={2} />
+              </g>
             )}
 
-            {/* EYES - Symmetrical Pair - Raised relative to group */}
-            <g transform={`translate(0, -5) scale(${scale.eyes})`}> 
+            {/* Cheek Details (Subtle) */}
+            <path d="M -35,25 Q -25,30 -35,35 M 35,25 Q 25,30 35,35" fill="none" stroke={colors.skinShadow} strokeWidth="2" opacity="0.6" />
+
+            {/* EYES - Symmetrical Pair - Moved Up */}
+            <g transform={`translate(0, -10) scale(${scale.eyes})`}> 
               {/* Sclera */}
               {eyeDef.sclera && <path d={eyeDef.sclera} fill="#FFF" stroke={strokeColor} strokeWidth={2} />}
               
@@ -188,8 +197,8 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
               {/* Eye Shine Glint for Life */}
               {eyeDef.pupil && (
                  <>
-                  <circle cx="-31" cy="4" r="1" fill="white" opacity="0.8" />
-                  <circle cx="29" cy="4" r="1" fill="white" opacity="0.8" />
+                  <circle cx="-31" cy="4" r="1.5" fill="white" opacity="0.9" />
+                  <circle cx="29" cy="4" r="1.5" fill="white" opacity="0.9" />
                  </>
               )}
               
@@ -197,25 +206,26 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
               {eyeDef.lid && <path d={eyeDef.lid} fill="none" stroke={strokeColor} strokeWidth={2} />}
             </g>
 
-            {/* Eyebrows - Raised */}
-            <g transform="translate(0, -25)"> 
+            {/* Eyebrows - Moved Up relative to eyes */}
+            <g transform="translate(0, -35)"> 
                <path d={BROWS[eyebrowsId]} fill={BROWS[eyebrowsId].includes('Z') ? colors.hair : 'none'} stroke={colors.hair} strokeWidth={3.5} strokeLinecap="round" />
             </g>
 
             {/* Glasses */}
             {glassesId !== 0 && (
-              <g transform="translate(0, -5) scale(1.1)">
+              <g transform="translate(0, -10) scale(1.1)">
                 <path d={GLASSES[glassesId || 0]} fill="rgba(200,240,255,0.4)" stroke="#000" strokeWidth={2} />
               </g>
             )}
 
-            {/* Nose - Centered */}
-            <g transform="translate(0, 15)">
+            {/* Nose - Centered between Eyes and Mouth */}
+            <g transform="translate(0, 5)">
               <path d={NOSES[noseId]} fill={colors.skin} stroke={strokeColor} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
             </g>
 
-            {/* MOUTH - Moved up to be closer to nose/chin safe zone */}
-            <g transform={`translate(0, 35) scale(${scale.mouth})`}>
+            {/* MOUTH - Moved UP significantly. Standard mouth paths are around y=45. 
+                Translate(0, -15) puts them at y=30, right under nose. */}
+            <g transform={`translate(0, -15) scale(${scale.mouth})`}>
                <path 
                  d={mouthDef.main} 
                  fill={mouthDef.style === 'line' ? 'none' : '#3e2723'} 
@@ -225,15 +235,17 @@ const CharacterViewer = forwardRef<SVGSVGElement, Props>(({ traits, id }, ref) =
                  strokeLinejoin="round" 
                />
                {mouthDef.teeth && (
-                 <path d={mouthDef.teeth} fill="#FFF" stroke={strokeColor} strokeWidth={1} />
+                 <path d={mouthDef.teeth} fill="#FFF" stroke="none" />
                )}
                {mouthDef.tongue && (
-                 <path d={mouthDef.tongue} fill="#e57373" stroke={strokeColor} strokeWidth={1} />
+                 <path d={mouthDef.tongue} fill="#e57373" stroke="none" />
                )}
+               {/* Re-stroke teeth/tongue internal lines if needed */}
+               {mouthDef.teeth && <path d={mouthDef.teeth} fill="none" stroke={strokeColor} strokeWidth={1} />}
             </g>
           </g>
 
-          {/* Front Hair (Bangs) */}
+          {/* Front Hair (Bangs) - Top Layer */}
           <g transform={`scale(${scale.hair})`}>
              <path d={HAIR_FRONT[hairFrontId]} fill={colors.hair} stroke={strokeColor} strokeWidth={strokeWidth} strokeLinejoin="round" />
           </g>
