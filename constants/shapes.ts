@@ -145,67 +145,91 @@ export const MOUTHS: { main: string; teeth?: string; tongue?: string; style?: 'l
 ];
 
 // --- SHOES (TDI Style: Detailed, Layered) ---
-// Coords: 0,0 is ankle. Negative Y is Up leg. Positive Y is Down.
-// Main: The shoe upper (Canvas/Leather).
-// Sole: The rubber bottom OR overlay (Toe caps).
-// Detail: Laces, stitching.
+// Coords: 0,0 is ankle. Negative X is Toe, Positive X is Heel. Negative Y is Up (Leg), Positive Y is Down (Ground).
 export const SHOES: { main: string, detail?: string, sole?: string }[] = [
   // 0: Classic High Tops (Converse Style)
   {
-    // Canvas body
-    main: "M -18,-25 L 18,-25 L 18,25 L -25,25 L -25,-15 Z", 
-    // Rubber Sole + Toe Cap (Renders ON TOP of Main)
-    sole: "M -30,25 L 20,25 L 22,32 L -30,32 Z M -20,25 Q -10,25 -10,10 L -20,12 L -28,15 L -28,25 Z", 
+    // Canvas body, high ankle
+    main: "M -20,-30 L 15,-30 L 18,25 L -25,25 L -22,-15 Z", 
+    // Rubber Sole + Toe Cap
+    sole: "M -32,25 L 22,25 L 22,32 L -30,32 Q -32,32 -32,25 Z M -20,25 Q -15,25 -15,10 L -25,12 L -32,15 L -32,25 Z", 
     // Laces & Stitching
-    detail: "M -15,-20 L -5,-20 M -15,-12 L -5,-12 M -15,-4 L -5,-4 M 5,-20 L 5,25"
+    detail: "M -15,-25 L -5,-25 M -15,-18 L -5,-18 M -15,-11 L -5,-11 M -15,-4 L -5,-4 M 2,-30 L 2,25" 
   },
   // 1: Combat Boots (Doc Martens Style)
   {
-    main: "M -22,-35 L 20,-35 L 22,25 L -28,25 L -28,15 L -22,-10 Z",
-    sole: "M -32,25 L 25,25 L 25,38 L -32,38 Z", // Chunky lug sole
-    detail: "M -15,-30 L 10,-30 M -15,-20 L 10,-20 M -15,-10 L 10,-10 M -15,0 L 10,0 M -15,10 L 10,10"
+    // Tall leather shaft
+    main: "M -22,-45 L 20,-45 L 22,25 L -28,25 L -28,15 Q -28,-10 -22,-45 Z",
+    // Chunky lug sole
+    sole: "M -32,25 L 25,25 L 25,38 L -32,38 Z M 25,25 L 25,35 M -32,25 L -32,35", 
+    // Laces (Tight horizontal)
+    detail: "M -15,-40 L 10,-40 M -15,-32 L 10,-32 M -15,-24 L 10,-24 M -15,-16 L 10,-16 M -15,-8 L 10,-8 M -15,0 L 10,0 M -15,8 L 10,8"
   },
   // 2: Retro Trainers (New Balance Style)
   {
-    main: "M -15,-15 L 15,-15 L 18,20 L -25,20 L -22,-5 Z",
-    sole: "M -28,20 L 20,20 L 22,30 L -28,30 Z M -28,28 L 22,28", // Striped sole
-    detail: "M -10,-5 L 10,15 M -10,15 L 10,-5" // 'N' or X shape
+    main: "M -18,-15 L 18,-15 L 20,20 L -28,20 L -25,-5 Z",
+    sole: "M -30,20 L 22,20 L 24,30 L -30,30 L -32,25 Z M -30,25 L 24,25", // Split sole color
+    detail: "M -10,-5 L 8,10 M -10,10 L 8,-5" // N logoish
   },
   // 3: Slip-Ons (Vans Style)
   {
-    main: "M -18,-10 L 18,-10 L 20,22 L -25,22 L -20,-5 Z",
-    sole: "M -28,22 L 22,22 L 22,28 L -28,28 Z",
-    detail: "M -18,0 Q 0,5 18,0" // Elastic band area
+    main: "M -20,-10 L 20,-10 L 22,22 L -28,22 L -25,-5 Z",
+    sole: "M -30,22 L 24,22 L 24,28 L -30,28 Z",
+    detail: "M -18,0 Q 0,8 18,0 M -25,22 L -25,28" // Elastic & heel tab
   },
   // 4: Mary Janes
   {
-    main: "M -18,0 L 18,0 L 18,25 L -22,25 L -22,0 Z", // Base
-    sole: "M -22,25 L 18,25 L 18,30 L -22,30 Z",
-    detail: "M -5,-5 L -5,5 M 0,-8 L 0,0" // Buckle/Strap hint (abstract)
+    main: "M -20,0 L 20,0 L 20,25 L -25,25 L -25,10 Q -25,0 -20,0 Z",
+    sole: "M -25,25 L 20,25 L 20,28 L -25,28 Z",
+    detail: "M -5,-2 L -5,5 M 0,-5 L 0,2" // Strap buckle
   },
   // 5: Platform Goth Boots
   {
-    main: "M -20,-40 L 18,-40 L 20,20 L -25,20 L -22,-20 Z",
-    sole: "M -30,20 L 25,20 L 25,45 L -30,45 Z", // Huge platform
-    detail: "M -20,-30 L 18,-30 M -20,-15 L 18,-15 M -20,0 L 18,0" // Buckles
+    main: "M -22,-50 L 20,-50 L 22,20 L -28,20 L -25,-20 Z",
+    sole: "M -35,20 L 28,20 L 28,50 L -35,50 Z M -35,35 L 28,35", // Huge platform with split
+    detail: "M -22,-40 L 20,-40 M -22,-25 L 20,-25 M -22,-10 L 20,-10" // Buckles
   },
   // 6: Skate Shoes (Puffy)
   {
-    main: "M -22,-15 L 22,-15 L 25,22 L -30,22 L -28,0 Z",
-    sole: "M -32,22 L 26,22 L 26,30 L -32,30 Z",
-    detail: "M -15,-5 Q 0,5 15,-5 M -20,10 L 20,10" // Puffy tongue look
+    main: "M -25,-15 L 25,-15 L 28,22 L -32,22 L -30,0 Z", // Wide
+    sole: "M -35,22 L 30,22 L 30,28 L -35,28 Z",
+    detail: "M -18,-8 Q 0,2 18,-8 M -22,5 L 22,5" // Puffy tongue & laces
   },
   // 7: Hiking Boots
   {
-    main: "M -20,-25 L 20,-25 L 22,20 L -28,20 L -25,-10 Z",
-    sole: "M -30,20 L 25,20 L 25,32 L -30,32 M -30,26 L 25,26", // Grip lines
-    detail: "M -15,-20 L -15,15 M 15,-20 L 15,15 M -10,-20 L 10,-20" // D-rings area
+    main: "M -22,-30 L 22,-30 L 25,20 L -30,20 L -28,-10 Z",
+    sole: "M -35,20 L 28,20 L 28,35 L -35,35 M -35,27 L 28,27", // Tread line
+    detail: "M -15,-25 L -15,15 M 15,-25 L 15,15 M -15,-15 L 15,-15 M -15,-5 L 15,-5" // D-rings/Laces
   },
   // 8: Loafers / Dress Shoes
   {
-    main: "M -18,-10 L 18,-10 L 20,25 L -25,25 L -22,-5 Z",
-    sole: "M -25,25 L 20,25 L 20,30 L -25,30 Z M 10,30 L 10,35 L 20,35 L 20,30 Z", // Heel block
+    main: "M -20,-10 L 20,-10 L 22,25 L -28,25 L -25,-5 Z",
+    sole: "M -28,25 L 22,25 L 22,30 L -28,30 Z M 12,30 L 12,35 L 22,35 L 22,30 Z", // Heel
     detail: "M -10,5 L 10,5" // Penny slot
+  },
+  // 9: Cowboy Boots
+  {
+    main: "M -25,-40 L 25,-40 L 20,25 L -35,25 L -30,-10 Z", // Pointy toe
+    sole: "M -35,25 L 20,25 L 18,35 L 5,35 L 5,25 M -35,25 L -30,30 L 5,30", // Angled heel
+    detail: "M -10,-30 L 10,-30 L 0,-20 Z M -5,10 Q 0,5 5,10" // Stitching
+  },
+  // 10: Modern Running Shoes
+  {
+    main: "M -20,-15 C -25,-5 -30,10 -30,20 L 20,20 L 22,-10 Z", // Streamlined
+    sole: "M -32,20 L 25,20 L 28,30 L -35,28 Z M -10,20 L -10,28 M 10,20 L 10,29", // Tech sole
+    detail: "M -15,0 L 15,10 M -15,10 L 15,0" // Design lines
+  },
+  // 11: Ugg-style Boots
+  {
+    main: "M -25,-35 L 25,-35 L 28,25 L -30,25 L -28,-10 Z", // Soft shape
+    sole: "M -32,25 L 30,25 L 30,32 L -32,32 Z", // Foam sole
+    detail: "M 0,-35 L 0,25" // Center seam
+  },
+  // 12: Sandals (Socks & Sandals vibe or thick strap)
+  {
+    main: "M -25,20 L 20,20 L 20,25 L -25,25 Z M -20,0 L 20,0 L 20,20 L -20,20 Z", // Strap & Sole base
+    sole: "M -28,25 L 22,25 L 22,30 L -28,30 Z",
+    detail: "M -20,5 L 20,5 M -20,15 L 20,15" // Double straps
   }
 ];
 
